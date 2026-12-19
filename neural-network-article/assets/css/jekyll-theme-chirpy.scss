@@ -1,0 +1,169 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* Retain Chirpy's responsive shell, navigation, math and theme controls. */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+#sidebar {
+  #avatar {
+    width: 5rem;
+    height: 5rem;
+    border-radius: 1rem;
+    box-shadow: none;
+    margin-bottom: 1.25rem;
+  }
+
+  .site-title { font-size: 1.5rem; letter-spacing: -0.025em; }
+  .site-subtitle { line-height: 1.65; font-style: normal; }
+}
+
+article[data-toc] {
+  min-width: 0;
+
+  > header {
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid var(--main-border-color);
+
+    h1 {
+      max-width: 25ch;
+      font-size: clamp(1.9rem, 3vw, 2.6rem);
+      line-height: 1.2;
+      letter-spacing: -0.035em;
+      font-weight: 600;
+      text-wrap: balance;
+    }
+
+    .post-desc {
+      max-width: 58ch;
+      margin-top: 1rem;
+      line-height: 1.65;
+      color: var(--text-muted-color);
+    }
+  }
+}
+
+.content {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  overflow-wrap: break-word;
+
+  > p { margin-bottom: 1.3rem; }
+
+  h2, h3 { scroll-margin-top: 5rem; }
+
+  h2 {
+    margin-top: 3.5rem;
+    margin-bottom: 1.25rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--main-border-color);
+    font-size: 1.6rem;
+    line-height: 1.4;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  h3 {
+    margin-top: 2.25rem;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+
+  img { border-radius: 0.5rem; }
+
+  p > em:only-child, .img-link ~ em {
+    display: block;
+    color: var(--text-muted-color);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    font-style: normal;
+    text-align: left;
+    margin-block: 0.8rem 1.8rem;
+  }
+
+  blockquote[class*='prompt-'] {
+    margin-block: 1.8rem;
+    line-height: 1.75;
+    border-radius: 0.4rem;
+  }
+
+  details {
+    border: 1px solid var(--main-border-color);
+    border-inline-start: 3px solid var(--link-color);
+    border-radius: 0.35rem;
+    padding: 0.75rem 1rem;
+    margin-block: 1rem 2rem;
+    background: var(--card-bg);
+
+    summary {
+      cursor: pointer;
+      color: var(--link-color);
+      font-weight: 600;
+      line-height: 1.65;
+    }
+
+    summary:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 4px;
+    }
+
+    &[open] summary { margin-bottom: 1rem; }
+    > :last-child { margin-bottom: 0; }
+  }
+
+  .table-wrapper {
+    max-width: 100%;
+    margin-block: 1.5rem 2rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  mjx-container[display='true'] {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin-block: 1.6rem !important;
+    padding-block: 0.45rem;
+  }
+
+  .highlight { font-size: 0.9rem; line-height: 1.65; }
+}
+
+#toc-wrapper {
+  .panel-heading { font-size: 0.85rem; letter-spacing: 0.03em; }
+
+  ul .toc-link {
+    padding-block: 0.3rem;
+    white-space: normal;
+    line-height: 1.45;
+  }
+}
+
+#post-list {
+  .card-wrapper {
+    box-shadow: none;
+    border: 1px solid var(--main-border-color);
+  }
+
+  .card-title { line-height: 1.4; letter-spacing: -0.02em; }
+  .card-text { line-height: 1.75; }
+}
+
+@media (max-width: 576px) {
+  .content {
+    font-size: 1rem;
+    line-height: 1.8;
+
+    h2 { margin-top: 2.75rem; font-size: 1.4rem; }
+    h3 { font-size: 1.15rem; }
+    details { padding-inline: 0.75rem; }
+  }
+}

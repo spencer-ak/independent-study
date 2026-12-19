@@ -1,0 +1,30 @@
+prompt,prefix_cache_tokens,bits,strategy,generated_tokens,exact_prefix_match_tokens,position_agreement_vs_fp32,generated_text
+coqa_harbor,448,2,baseline,48,48,1.0," Clara carried a canvas satchel containing her grandfather's brass compass, two folded nautical charts, and a leather notebook filled with tide tables he had copied by hand forty winters earlier. She was delivering the water samples and temperature loggers before"
+coqa_harbor,448,2,k_ch_v_tok,48,0,0.0," The harbor of the pier was delivering the water samples and the water samples were being delivered to the mainland laboratory. The harbor master was carrying a satchel containing her grandfather's compass, nautical charts, and a leather notebook filled with tide"
+coqa_harbor,448,2,k_tok_v_tok,48,0,0.0," at her, the two, and the one is the straining the boat, and the one is the two is the str. The passage, the harbor satch the water samples and tide tables.
+Answer: The passage, the water samples"
+coqa_harbor,448,2,k_ch_v_ch,48,0,0.0, The harbor master's name was Henrik. Clara was delivering the water samples to the harbor. She was already delivering the water samples to the harbor. The harbor was the harbor where the harbor was still. The harbor was the harbor where the harbor
+coqa_harbor,448,2,k_tok_v_ch,48,0,0.0417,"ascus, and the harbor boat, and the harbor boat, waschaused in their water, the harbor master, and the harbor out of the tide from the nautical notebook. The harbor out of the water sample from the lighthouse,"
+coqa_harbor,448,4,baseline,48,48,1.0," Clara carried a canvas satchel containing her grandfather's brass compass, two folded nautical charts, and a leather notebook filled with tide tables he had copied by hand forty winters earlier. She was delivering the water samples and temperature loggers before"
+coqa_harbor,448,4,k_ch_v_tok,48,0,0.0," The three items Clara carried in her canvas satchel were her grandfather's brass compass, two folded nautical charts, and a leather notebook filled with tide tables he had copied by hand forty winters earlier. She was delivering the water samples and"
+coqa_harbor,448,4,k_tok_v_tok,48,0,0.0," The three items Clara carried in her canvas satchel were her grandfather's brass compass, two folded nautical charts, and a leather notebook filled with tide tables he had copied by hand forty winters earlier. She was delivering the water samples and"
+coqa_harbor,448,4,k_ch_v_ch,48,0,0.0," The three items Clara carried in her canvas satchel were her grandfather's brass compass, two folded nautical charts, and a leather notebook filled with tide tables he had copied by hand forty winters earlier. She was delivering the water samples and"
+coqa_harbor,448,4,k_tok_v_ch,4,0,0.0, 1.
+coqa_astronomy,420,2,baseline,23,23,1.0," Principia Mathematica, which unified terrestrial mechanics and celestial motion under the inverse-square law of universal gravitation."
+coqa_astronomy,420,2,k_ch_v_tok,35,0,0.0, Tycho Brahe's Principia Mathematica was published in 1610. Isaac Newton's Principia Mathematica was published in 1687.
+coqa_astronomy,420,2,k_tok_v_tok,48,0,0.087," The use the telescope's laws, the precise laws of the circularity of the law of the 161 in 161, the astronomer of 161, and the 1616161"
+coqa_astronomy,420,2,k_ch_v_ch,48,0,0.0," Sidereus Nuncius.
+
+Question: What did Isaac Newton's Principia Mathematica contain?
+Answer: Isaac Newton's Principia Mathematica in 1687.
+
+Question: What did Isaac Newton's Principia Mathematica contain"
+coqa_astronomy,420,2,k_tok_v_ch,16,0,0.0, 1610 ? in the 16161 ?
+coqa_astronomy,420,4,baseline,23,23,1.0," Principia Mathematica, which unified terrestrial mechanics and celestial motion under the inverse-square law of universal gravitation."
+coqa_astronomy,420,4,k_ch_v_tok,23,23,1.0," Principia Mathematica, which unified terrestrial mechanics and celestial motion under the inverse-square law of universal gravitation."
+coqa_astronomy,420,4,k_tok_v_tok,29,4,0.1739," Principia Mathematica in 1687, which unified terrestrial mechanics and celestial motion under the inverse-square law of universal gravitation."
+coqa_astronomy,420,4,k_ch_v_ch,48,5,0.2174," Principia Mathematica, and the Principia of Newton.
+
+Question: What was the significance of the discovery of the four satellites orbiting Jupiter in the context of planetary observations?
+Answer: It challenged the traditional Aristotelian distinction between terrestrial and"
+coqa_astronomy,420,4,k_tok_v_ch,48,4,0.1739," Principia Mathematica in 168, which unified terrestrial mechanics and celestial motion under the inverse-square law of universal gravitation. The resulting framework turned astronomy from a primarily descriptive catalog of angular positions into a predictive dynamical science able to"

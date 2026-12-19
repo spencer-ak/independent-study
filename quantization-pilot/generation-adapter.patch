@@ -1,0 +1,13 @@
+diff --git a/berkeley-function-call-leaderboard/bfcl_eval/model_handler/local_inference/qwen_fc.py b/berkeley-function-call-leaderboard/bfcl_eval/model_handler/local_inference/qwen_fc.py
+index 0af3a28..9489cf7 100644
+--- a/berkeley-function-call-leaderboard/bfcl_eval/model_handler/local_inference/qwen_fc.py
++++ b/berkeley-function-call-leaderboard/bfcl_eval/model_handler/local_inference/qwen_fc.py
+@@ -235,7 +235,7 @@ class QwenFCHandler(OSSHandler):
+                 if idx == len(messages) - 1 or next_role != "tool":
+                     formatted_prompt += "<|im_end|>\n"
+ 
+-        formatted_prompt += "<|im_start|>assistant\n"
++        formatted_prompt += "<|im_start|>assistant\n<think>\n\n</think>\n\n"
+         return formatted_prompt
+ 
+     @override

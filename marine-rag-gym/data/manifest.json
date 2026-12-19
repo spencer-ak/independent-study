@@ -1,0 +1,36 @@
+{
+  "paper": "https://doi.org/10.3390/s26051590",
+  "upstream_repository": "https://github.com/Nicogs43/ChatBot-RAG-CPU",
+  "upstream_commit": "3beb3d42ba45b32ab29472a678e60197d06f2724",
+  "downloads": [
+    {
+      "upstream_path": "data/questions_ground_truths_25.csv",
+      "url": "https://raw.githubusercontent.com/Nicogs43/ChatBot-RAG-CPU/3beb3d42ba45b32ab29472a678e60197d06f2724/data/questions_ground_truths_25.csv",
+      "local_path": "data/source/questions_ground_truths_25.csv",
+      "sha256": "64f0224358a25ff0f3e384315667d944754c7170058b4cf2d154d1560fd9766e",
+      "bytes": 5125
+    },
+    {
+      "upstream_path": "data/data_with_answer_and_contexts_cleaned.json",
+      "url": "https://raw.githubusercontent.com/Nicogs43/ChatBot-RAG-CPU/3beb3d42ba45b32ab29472a678e60197d06f2724/data/data_with_answer_and_contexts_cleaned.json",
+      "local_path": "data/source/data_with_answer_and_contexts_cleaned.json",
+      "sha256": "a363902c2a400d2a2d6999e66e3cecdc72b0b536e44939c98c51374d7bdfa370",
+      "bytes": 13118
+    },
+    {
+      "upstream_path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/Nicogs43/ChatBot-RAG-CPU/3beb3d42ba45b32ab29472a678e60197d06f2724/LICENSE",
+      "local_path": "data/source/LICENSE",
+      "sha256": "a3ffb77996202d7f3314b4161a1661fb9c092ac878af4391e79d301aedc15866",
+      "bytes": 1084
+    }
+  ],
+  "released_question_count": 25,
+  "context_question_count": 12,
+  "unique_passage_count": 10,
+  "source_corpus": "Partial published retrieval results; not the complete NGA pilot book",
+  "generated_model_answers_used_as_corpus": false,
+  "split_policy": "Published cases are development references; no held-out test or RL training set is claimed.",
+  "checked_smoke_task_count": 5,
+  "training_eligible_task_count": 0
+}

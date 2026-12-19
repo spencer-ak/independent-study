@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Topics and Applications in Inference Engineering and Reinforcement Learning of LLMs</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #ede8e0;
+            --bg-secondary: #e2dbd1;
+            --text-primary: #1a1a1a;
+            --text-secondary: #5a5a5a;
+            --accent: #8a8178;
+            --line: #b8b0a4;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow: hidden;
+        }
+
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.45s ease, visibility 0.45s ease;
+            display: flex;
+            flex-direction: column;
+            padding: 5vh 5vw 9vh 5vw;
+            background: var(--bg-primary);
+            overflow: hidden;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Decorative geometry */
+        .geo-decoration {
+            position: absolute;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .geo-decoration::before {
+            content: '';
+            position: absolute;
+            top: 12%;
+            left: 12%;
+            width: 76%;
+            height: 76%;
+            border: 1px dashed var(--line);
+            border-radius: 50%;
+        }
+
+        .vertical-line {
+            position: absolute;
+            left: 5vw;
+            top: 0;
+            width: 1px;
+            height: 100%;
+            background: var(--line);
+            opacity: 0.28;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Navigation */
+        .nav-dots {
+            position: fixed;
+            right: 1.6vw;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            z-index: 100;
+        }
+
+        .nav-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--line);
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .nav-dot.active {
+            background: var(--text-primary);
+            transform: scale(1.35);
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 3vh;
+            right: 3vw;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            color: var(--accent);
+            letter-spacing: 2px;
+            z-index: 100;
+        }
+
+        .nav-arrows {
+            position: fixed;
+            bottom: 3vh;
+            left: 3vw;
+            display: flex;
+            gap: 12px;
+            z-index: 100;
+        }
+
+        .nav-arrow {
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--line);
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            color: var(--text-primary);
+            transition: all 0.25s ease;
+        }
+
+        .nav-arrow:hover {
+            background: var(--text-primary);
+            color: var(--bg-primary);
+        }
+
+        /* Shared Typography */
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            line-height: 1.12;
+            color: var(--text-primary);
+        }
+
+        h2 {
+            font-size: clamp(1.8rem, 3.1vw, 2.75rem);
+            margin-bottom: 2.2vh;
+        }
+
+        h3 {
+            font-size: clamp(1.1rem, 1.55vw, 1.38rem);
+            margin-bottom: 1vh;
+        }
+
+        p, li {
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(0.86rem, 1.08vw, 1rem);
+            line-height: 1.58;
+            color: var(--text-secondary);
+        }
+
+        strong {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.88em;
+            color: var(--text-primary);
+        }
+
+        .ink-rule {
+            width: 5.5vw;
+            height: 1px;
+            background: var(--text-primary);
+            margin-bottom: 2.4vh;
+        }
+
+        .refs {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.76rem;
+            color: var(--accent);
+            line-height: 1.45;
+            margin-top: 2.4vh;
+        }
+
+        .small-cap {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+        }
+
+        /* Shared Layout Grids */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 5vw;
+            align-items: center;
+            height: 100%;
+            position: relative;
+            z-index: 1;
+            padding-right: 1.5vw;
+        }
+
+        .two-col-even {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5.5vw;
+            align-items: center;
+            height: 100%;
+            position: relative;
+            z-index: 1;
+            padding-right: 1.5vw;
+        }
+
+        .three-col {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4vw;
+            position: relative;
+            z-index: 1;
+            padding-right: 1.5vw;
+        }
+
+        .stack-slide {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+            position: relative;
+            z-index: 1;
+            padding-right: 1.5vw;
+        }
+
+        /* Clean Hairline Lists & Tables (no boxes) */
+        .rule-list {
+            list-style: none;
+            border-top: 1px solid var(--line);
+        }
+
+        .rule-list li {
+            padding: 1.7vh 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .eq-list {
+            list-style: none;
+            border-top: 1px solid var(--line);
+        }
+
+        .eq-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 2vw;
+            padding: 1.7vh 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .eq-formula {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.1rem, 1.55vw, 1.38rem);
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+
+        .eq-note {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.78rem;
+            color: var(--accent);
+            text-align: right;
+        }
+
+        .clean-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .clean-table th {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            color: var(--accent);
+            text-align: left;
+            padding: 0 0 1.2vh 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .clean-table td {
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(0.84rem, 1vw, 0.94rem);
+            color: var(--text-secondary);
+            padding: 1.4vh 0.6vw 1.4vh 0;
+            border-bottom: 1px solid var(--line);
+            font-variant-numeric: tabular-nums;
+            vertical-align: top;
+        }
+
+        .clean-table td:first-child {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            color: var(--text-primary);
+        }
+
+        .clean-table tr.emph td {
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--text-primary);
+        }
+
+        .clean-table tr.emph td:last-child {
+            font-weight: 500;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 2.8vw;
+            margin-top: 2.8vh;
+            padding-top: 2.2vh;
+            border-top: 1px solid var(--line);
+        }
+
+        .stat-item h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 2.2vw, 2rem);
+            margin-bottom: 0.5vh;
+        }
+
+        .stat-item span {
+            font-size: 0.72rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 52vh;
+            width: 100%;
+        }
+
+        /* Unboxed Column Block (top 1px rule only) */
+        .col-block {
+            border-top: 1px solid var(--line);
+            padding-top: 2.4vh;
+        }
+
+        .col-block.ink-top {
+            border-top: 1px solid var(--text-primary);
+        }
+
+        .num-circle {
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 0.88rem;
+            color: var(--accent);
+        }
+
+        .num-circle.ink {
+            border-color: var(--text-primary);
+            color: var(--text-primary);
+        }
+
+        .inline-head {
+            display: flex;
+            align-items: center;
+            gap: 0.75vw;
+            margin-bottom: 1.2vh;
+        }
+
+        .inline-head h3 {
+            margin-bottom: 0;
+        }
+
+        /* Slide 1: Cover */
+        .slide-title {
+            justify-content: center;
+        }
+
+        .slide-title .content {
+            position: relative;
+            z-index: 1;
+            max-width: 68vw;
+        }
+
+        .slide-title .course-line {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 3vh;
+        }
+
+        .slide-title h1 {
+            font-size: clamp(2.4rem, 4.3vw, 4rem);
+            line-height: 1.14;
+            margin-bottom: 3.5vh;
+        }
+
+        .slide-title .meta {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .slide-title .geo-decoration {
+            right: 5vw;
+            bottom: 8vh;
+            width: 28vw;
+            height: 28vw;
+            opacity: 0.36;
+        }
+
+        /* Slide 2: Unboxed Winding 7-Step Path */
+        .slide-winding {
+            padding: 4vh 4.5vw 8.5vh 4.5vw;
+            justify-content: center;
+        }
+
+        .winding-stage {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .winding-arrows {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: visible;
+        }
+
+        .winding-grid {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: auto auto auto;
+            column-gap: 4.2vw;
+            row-gap: 5vh;
+        }
+
+        .w-step {
+            padding: 0.6vh 0.3vw;
+        }
+
+        .w-step .inline-head {
+            gap: 0.8vw;
+            margin-bottom: 1.1vh;
+        }
+
+        .w-step .num-circle {
+            width: 32px;
+            height: 32px;
+            font-size: 1rem;
+        }
+
+        .w-step h3 {
+            font-size: clamp(1.18rem, 1.52vw, 1.42rem);
+            line-height: 1.16;
+        }
+
+        .w-step ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7vh;
+            padding-left: calc(32px + 0.8vw);
+        }
+
+        .w-step li {
+            font-size: clamp(0.92rem, 1.12vw, 1.05rem);
+            line-height: 1.46;
+            color: var(--text-secondary);
+        }
+
+        .w-1 { grid-column: 1; grid-row: 1; }
+        .w-2 { grid-column: 2; grid-row: 1; }
+        .w-3 { grid-column: 3; grid-row: 1; }
+        .w-4 { grid-column: 3; grid-row: 2; }
+        .w-5 { grid-column: 2; grid-row: 2; }
+        .w-6 { grid-column: 1; grid-row: 2; }
+        .w-7 { grid-column: 1 / span 3; grid-row: 3; border-top: 1px solid var(--text-primary); padding-top: 2.2vh; }
+
+        .w-7 ul {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8vh 4.2vw;
+        }
+
+        /* Scoped styles for integrated Neural Networks by Hand section (Slides 3-10) */
+        .slide.nn-slide {
+            padding: 0;
+        }
+
+        .nn-stage {
+            width: 1200px;
+            height: 675px;
+            position: absolute;
+            top: 48%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(var(--nn-scale, 1));
+            transform-origin: center;
+            display: flex;
+            flex-direction: column;
+            padding: 52px 65px;
+            overflow: visible;
+        }
+
+        .nn-slide h1,
+        .nn-slide h2,
+        .nn-slide h3 {
+            font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+            font-weight: 400;
+            line-height: 1.1;
+            color: var(--text-primary);
+        }
+
+        .nn-slide h1 {
+            font-size: 86px;
+            letter-spacing: -2px;
+        }
+
+        .nn-slide h2 {
+            font-size: 52px;
+            letter-spacing: -1px;
+            margin-bottom: 30px;
+        }
+
+        .nn-slide h3 {
+            font-size: 30px;
+            margin-bottom: 16px;
+        }
+
+        .nn-slide p,
+        .nn-slide li {
+            font-size: 25px;
+            line-height: 1.5;
+            color: var(--text-secondary);
+        }
+
+        .nn-slide.nn-title .nn-stage {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            top: 46.5%;
+            padding: 0;
+        }
+
+        .nn-slide.nn-title .nn-content {
+            max-width: 960px;
+            flex: 0;
+            align-items: center;
+            text-align: center;
+        }
+
+        .nn-slide .nn-geo {
+            position: absolute;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            top: 47%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 44vw;
+            height: 44vw;
+            opacity: 0.3;
+        }
+
+        .nn-slide .nn-geo::before {
+            content: '';
+            position: absolute;
+            top: 14%;
+            left: 14%;
+            width: 72%;
+            height: 72%;
+            border: 1px dashed var(--line);
+            border-radius: 50%;
+        }
+
+        .nn-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .nn-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 56px;
+            align-items: center;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .nn-split.wide-right {
+            grid-template-columns: 0.85fr 1.15fr;
+        }
+
+        .nn-split.wide-left {
+            grid-template-columns: 1.15fr 0.85fr;
+        }
+
+        .nn-rule {
+            height: 1px;
+            background: var(--line);
+            margin: 20px 0;
+        }
+
+        .nn-eq {
+            font-family: 'Cambria Math', 'STIX Two Math', 'DejaVu Serif', Georgia, serif;
+            font-size: 31px;
+            line-height: 1.42;
+            margin: 16px 0;
+            white-space: nowrap;
+            color: var(--text-primary);
+        }
+
+        .nn-eq.small {
+            font-size: 25px;
+        }
+
+        .nn-eq.large {
+            font-size: 40px;
+        }
+
+        .nn-eq sub,
+        .nn-eq sup {
+            font-size: 0.67em;
+            line-height: 0;
+        }
+
+        .nn-frac {
+            display: inline-flex;
+            flex-direction: column;
+            vertical-align: middle;
+            align-items: center;
+            font-size: 0.87em;
+            line-height: 1.13;
+            margin: 0 0.12em;
+        }
+
+        .nn-frac > span:first-child {
+            border-bottom: 1px solid currentColor;
+            padding: 0 0.12em 0.06em;
+        }
+
+        .nn-frac > span:last-child {
+            padding: 0.06em 0.12em 0;
+        }
+
+        .nn-matrix {
+            display: inline-grid;
+            grid-template-columns: repeat(2, auto);
+            gap: 4px 20px;
+            position: relative;
+            border-left: 2px solid;
+            border-right: 2px solid;
+            border-radius: 8px;
+            vertical-align: middle;
+            padding: 5px 12px;
+            margin: 0 7px;
+            font-size: 0.86em;
+            text-align: center;
+            line-height: 1.1;
+        }
+
+        .nn-matrix.vec {
+            grid-template-columns: 1fr;
+        }
+
+        .nn-note {
+            font-size: 22px;
+            line-height: 1.45;
+            color: var(--text-secondary);
+        }
+
+        .nn-callout {
+            margin-top: 15px;
+            padding-top: 18px;
+            border-top: 1px solid var(--line);
+            font-size: 25px;
+            color: var(--text-primary);
+        }
+
+        .nn-slide table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 25px;
+            font-variant-numeric: tabular-nums;
+            text-align: center;
+        }
+
+        .nn-slide th {
+            font-weight: 500;
+            color: var(--text-secondary);
+            font-size: 19px;
+            padding: 12px 10px;
+            border-bottom: 1px solid var(--line);
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        .nn-slide td {
+            padding: 15px 10px;
+            border-bottom: 1px solid var(--line);
+            color: var(--text-primary);
+        }
+
+        .nn-slide table.compact td {
+            padding: 12px 8px;
+            font-size: 23px;
+        }
+
+        .nn-slide table.compact th {
+            padding: 9px 8px;
+        }
+
+        .nn-slide td:first-child,
+        .nn-slide th:first-child {
+            text-align: left;
+        }
+
+        .nn-slide svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            overflow: visible;
+        }
+
+        .nn-slide svg text {
+            font-family: Inter, Arial, sans-serif;
+            fill: var(--text-primary);
+        }
+
+        .nn-slide svg .math {
+            font-family: Georgia, serif;
+            font-style: italic;
+        }
+
+        .nn-result {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 77px;
+            line-height: 1.06;
+            font-weight: 400;
+            color: var(--text-primary);
+        }
+
+        .nn-result-caption {
+            font-size: 24px;
+            color: var(--text-secondary);
+            margin-top: 10px;
+        }
+
+        .nn-result-arrow {
+            font-family: Inter, Arial, sans-serif;
+            font-size: 40px;
+            color: var(--accent);
+        }
+
+        .nn-result-row {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+            margin: 22px 0 40px;
+        }
+
+        .nn-result-row:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Revised slides 4-5 (from slide_04_neuron.html / slide_05_network.html) */
+        .slide.nn-slide.nn-rev .nn-stage {
+            padding-top: 44px;
+            padding-bottom: 20px;
+        }
+
+        .nn-rev h2 {
+            font-size: 51px;
+            margin-bottom: 15px;
+        }
+
+        .nn-rev .nn-diagram {
+            width: 100%;
+            height: 182px;
+            flex: none;
+        }
+
+        .nn-rev .nn-net-diagram {
+            height: 179px;
+        }
+
+        .nn-lower {
+            display: grid;
+            grid-template-columns: 1.12fr 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .nn-lower h3 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .nn-rev .nn-eq {
+            font-size: 26px;
+            margin: 7px 0;
+            line-height: 1.36;
+        }
+
+        .nn-rev .nn-network .nn-eq {
+            font-size: 25px;
+        }
+
+        .nn-rev .nn-detail {
+            font-size: 18px;
+            line-height: 1.38;
+            color: var(--text-secondary);
+        }
+
+        .nn-rev .nn-rule {
+            margin: 12px 0 18px;
+            flex: none;
+        }
+
+        .nn-rev .nn-foot {
+            font-size: 18px;
+            line-height: 1.35;
+            margin-top: auto;
+            padding-top: 12px;
+            border-top: 1px solid var(--line);
+            color: var(--text-secondary);
+        }
+
+        .nn-rev .nn-ex-params {
+            font-size: 18px;
+            line-height: 1.45;
+            color: var(--text-secondary);
+            margin-bottom: 9px;
+        }
+
+        .nn-rev .nn-ex-params strong {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .nn-rev .nn-feature {
+            font-size: 18px;
+            line-height: 1.3;
+            color: var(--text-secondary);
+            margin: 0 0 10px;
+        }
+
+        .nn-relu-rule {
+            display: grid;
+            grid-template-columns: max-content 22px 1fr;
+            align-items: center;
+            gap: 7px;
+            margin: 9px 0 10px;
+            font-family: 'Cambria Math', 'STIX Two Math', 'DejaVu Serif', Georgia, serif;
+            font-size: 22px;
+            line-height: 1.2;
+        }
+
+        .nn-brace {
+            font-size: 52px;
+            font-weight: 400;
+            line-height: 1;
+        }
+
+        body.no-chrome .nav-dots {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .svg-wrap {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Slide 5: Reading Audit */
+        .paper-group {
+            margin-bottom: 2.2vh;
+        }
+
+        .paper-group h3 {
+            font-size: 1.05rem;
+            margin-bottom: 0.7vh;
+            padding-bottom: 0.5vh;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .paper-group ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45vh;
+        }
+
+        .paper-group li {
+            font-size: clamp(0.76rem, 0.9vw, 0.85rem);
+            line-height: 1.42;
+            color: var(--text-secondary);
+        }
+
+        .status-tag {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            margin-left: 0.4vw;
+        }
+
+        .status-tag.done {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* Slide 15: 4-Stage Pipeline Timeline */
+        .pipeline {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2.8vw;
+            border-top: 1px solid var(--line);
+            padding-top: 2.8vh;
+            margin-top: 2.5vh;
+        }
+
+        .pipe-step h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            margin: 1.2vh 0 1vh 0;
+        }
+
+        .pipe-step p {
+            font-size: 0.86rem;
+            line-height: 1.5;
+        }
+
+        /* Code/Verbatim Quote Line */
+        .verbatim {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.82rem;
+            line-height: 1.5;
+            color: var(--text-primary);
+            padding: 1.4vh 0 1.4vh 1.2vw;
+            border-left: 1px solid var(--text-primary);
+            margin: 1.4vh 0;
+        }
+
+        .verbatim.muted {
+            border-left-color: var(--line);
+            color: var(--text-secondary);
+        }
+
+        /* Slide 18 Closing Questions */
+        .q-list {
+            list-style: none;
+            border-top: 1px solid var(--line);
+        }
+
+        .q-list li {
+            padding: 2vh 0;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: baseline;
+            gap: 1.4vw;
+            color: var(--text-primary);
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1rem, 1.35vw, 1.2rem);
+            line-height: 1.35;
+        }
+
+        .q-num {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            color: var(--accent);
+            letter-spacing: 1.5px;
+            flex-shrink: 0;
+        }
+
+        @media (max-aspect-ratio: 4/3) {
+            .two-col, .two-col-even, .three-col, .pipeline {
+                grid-template-columns: 1fr;
+                gap: 2.5vh;
+            }
+        }
+
+        /* Neural network presentation: compact, equation-first layouts */
+        .nn-slide.no-chrome .nn-stage { top: 50%; padding: 42px 65px; }
+        .nn-slide.no-chrome h2 { font-size: 48px; margin-bottom: 20px; }
+        .nn-slide.no-chrome .nn-eq { font-size: 28px; margin: 9px 0; line-height: 1.35; }
+        .nn-slide.no-chrome .nn-eq.small { font-size: 24px; }
+        .nn-slide.no-chrome .nn-eq.large { font-size: 38px; }
+        .nn-slide.no-chrome h3 { font-size: 26px; margin-bottom: 8px; }
+        .nn-slide.no-chrome p { font-size: 21px; line-height: 1.38; }
+        .nn-slide.no-chrome .nn-rule { margin: 14px 0; flex-shrink: 0; }
+        .nn-slide.no-chrome .nn-split { gap: 42px; }
+        .nn-slide.no-chrome .nn-foot { border-top: 1px solid var(--line); padding-top: 12px; margin-top: auto; font-size: 21px; }
+        .nn-slide.no-chrome .nn-compact-grid { display:grid; grid-template-columns: 1fr 1fr; gap: 42px; align-items:start; }
+        .nn-slide.no-chrome .nn-xor-grid { display:grid; grid-template-columns: 1fr 1fr .86fr; gap: 26px; align-items:center; }
+        .nn-slide.no-chrome .nn-xor-grid h3 { text-align:center; font-size:24px; }
+        .nn-slide.no-chrome .nn-xor-grid table { font-size: 22px; }
+        .nn-slide.no-chrome .nn-xor-grid td { padding: 10px 5px; font-size:21px; }
+        .nn-slide.no-chrome .nn-xor-grid th { padding:8px 4px; font-size:17px; }
+        .nn-slide.no-chrome .nn-matrix { margin:0 4px; gap:3px 13px; padding:4px 9px; }
+        .nn-slide.no-chrome .nn-tight { font-size: 23px; margin: 7px 0; }
+        .nn-slide.no-chrome .nn-result-row { margin: 15px 0 28px; }
+        .nn-slide.no-chrome .nn-result { font-size: 65px; }
+        body.no-chrome .nav-arrows { opacity:0; pointer-events:none; }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+
+        <!-- SLIDE 1: TITLE -->
+        <div class="slide slide-title active">
+            <div class="geo-decoration"></div>
+            <div class="content">
+                <div class="course-line">CS 491-I &middot; Independent Study</div>
+                <h1>Topics and Applications in Inference Engineering and Reinforcement Learning of LLMs</h1>
+                <div class="ink-rule"></div>
+                <div class="meta">Spencer Kline &rsquo;28 &middot; Colby College &middot; December 2026</div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: UNBOXED WINDING 7-STEP PATH (GROUNDED IN NOTES) -->
+        <div class="slide slide-winding">
+            <div class="winding-stage" id="windingStage">
+                <svg class="winding-arrows" id="windingArrows" aria-hidden="true"></svg>
+                <div class="winding-grid">
+                    <div class="w-step w-1" id="wStep1">
+                        <div class="inline-head">
+                            <span class="num-circle">1</span>
+                            <h3>Neural Networks &amp; GPU Basics</h3>
+                        </div>
+                        <ul>
+                            <li><strong>Math:</strong> Weights, biases, sigmoid and ReLU, matrix multiply, cost gradients.</li>
+                            <li><strong>Studied:</strong> Hand forward/backward pass, CUDA vs. Tensor Cores, SRAM vs. VRAM.</li>
+                        </ul>
+                    </div>
+
+                    <div class="w-step w-2" id="wStep2">
+                        <div class="inline-head">
+                            <span class="num-circle">2</span>
+                            <h3>Transformers &amp; Architecture</h3>
+                        </div>
+                        <ul>
+                            <li><strong>Blocks:</strong> Embeddings, multi-head self-attention, MLP, KV matrices.</li>
+                            <li><strong>Studied:</strong> Autoregressive decoding, RoPE, GQA, Latent Attention, MoE (Serret 2026).</li>
+                        </ul>
+                    </div>
+
+                    <div class="w-step w-3" id="wStep3">
+                        <div class="inline-head">
+                            <span class="num-circle">3</span>
+                            <h3>Core Inference Mechanics</h3>
+                        </div>
+                        <ul>
+                            <li><strong>Roofline:</strong> Prefill (compute-bound, TTFT) vs. decode (memory-bound, ITL &amp; TPS).</li>
+                            <li><strong>Studied:</strong> KV cache scaling, prefix reuse, Attention Matching compaction (20&times;&ndash;50&times;).</li>
+                        </ul>
+                    </div>
+
+                    <div class="w-step w-4" id="wStep4">
+                        <div class="inline-head">
+                            <span class="num-circle">4</span>
+                            <h3>Quantization &amp; Compression</h3>
+                        </div>
+                        <ul>
+                            <li><strong>Types:</strong> FP32, FP16, FP8, INT8, INT4, NF4, and Q4_K_M block formats.</li>
+                            <li><strong>Studied:</strong> PTQ vs. QAT, affine rounding bounds, AWQ, paired flip checks on Qwen3-1.7B.</li>
+                        </ul>
+                    </div>
+
+                    <div class="w-step w-5" id="wStep5">
+                        <div class="inline-head">
+                            <span class="num-circle">5</span>
+                            <h3>Production Inference Systems</h3>
+                        </div>
+                        <ul>
+                            <li><strong>Speed:</strong> FlashAttention, PagedAttention, chunked prefill, speculative decoding, CUDA graphs.</li>
+                            <li><strong>Studied:</strong> Cache-aware routing, prefill/decode split, autoscaling, vLLM &amp; SGLang.</li>
+                        </ul>
+                    </div>
+
+                    <div class="w-step w-6" id="wStep6">
+                        <div class="inline-head">
+                            <span class="num-circle">6</span>
+                            <h3>RL Foundations</h3>
+                        </div>
+                        <ul>
+                            <li><strong>Loop:</strong> States, actions, rewards, policies, deterministic evaluation starts.</li>
+                            <li><strong>Built:</strong> CartPole PPO (25k steps) and Pendulum SAC (20k steps) with 4-bit packed actors.</li>
+                        </ul>
+                    </div>
+
+                    <div class="w-step w-7" id="wStep7">
+                        <div class="inline-head">
+                            <span class="num-circle ink">7</span>
+                            <h3>RL for LLMs &amp; Post-Training</h3>
+                        </div>
+                        <ul>
+                            <li><strong>Methods:</strong> SFT, QLoRA (derived by hand &amp; tested on Pendulum), DPO, GRPO, and verifier-filtered ReST.</li>
+                            <li><strong>Applied:</strong> Offline maritime retrieval gym (<code>marine-rag-gym</code>) and Tinker LoRA to local GGUF.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDES 3–10: NEURAL NETWORKS BY HAND (REVISED) -->
+        <div class="slide nn-slide nn-title no-chrome"><div class="nn-stage"><div class="nn-content"><h1>1. Neural Networks</h1></div></div></div>
+        <div class="slide nn-slide no-chrome"><div class="nn-stage"><div class="nn-content"><h2>What does a neuron do?</h2><svg style="height:216px;flex:none" viewBox="0 0 1070 220" role="img" aria-label="Two inputs feed a weighted sum with bias, followed by ReLU and output; graph of ReLU for this example." xmlns="http://www.w3.org/2000/svg">
+                        <g stroke="#8a8178" stroke-width="1.6" fill="none"><path d="M94 66L306 111M94 154L306 121M342 25V85M378 116H472M598 116H664"/></g>
+                        <g fill="#ede8e0" stroke="#1a1a1a" stroke-width="1.7"><circle cx="64" cy="60" r="30"/><circle cx="64" cy="160" r="30"/><circle cx="342" cy="116" r="34"/><rect x="472" y="87" width="126" height="58"/><circle cx="695" cy="116" r="30"/></g>
+                        <g text-anchor="middle" font-size="27" class="math"><text x="64" y="69">x&#8321;</text><text x="64" y="169">x&#8322;</text><text x="695" y="125">h</text><text x="342" y="20">b</text><text x="202" y="66">w&#8321;</text><text x="202" y="167">w&#8322;</text><text x="425" y="101">z</text></g>
+                        <text x="342" y="127" font-size="33" text-anchor="middle" class="math">&#931;</text><text x="535" y="124" font-size="24" text-anchor="middle">ReLU</text>
+                        <g font-size="17" text-anchor="middle" fill="#5a5a5a"><text x="64" y="214">Inputs</text><text x="342" y="178">Weighted sum</text><text x="535" y="178">Activation</text><text x="695" y="178">Output</text></g>
+                        <g transform="translate(815 18)"><path d="M0 10V150H235M112 10V150" stroke="#b8b0a4" stroke-width="1.2" fill="none"/><path d="M0 150H112L224 28" stroke="#1a1a1a" stroke-width="3" fill="none"/><circle cx="168" cy="89" r="4.5" fill="#8a8178"/><text x="184" y="108" font-size="14">(1, 1)</text><g font-size="14" text-anchor="middle"><text x="0" y="167">&minus;2</text><text x="112" y="167">0</text><text x="224" y="167">2</text></g><text x="-13" y="7" class="math" font-size="17">h</text><text x="236" y="171" class="math" font-size="16">z</text><text x="112" y="191" font-size="17" text-anchor="middle">h = max(0, x&#8321; &minus; x&#8322;)</text></g>
+                    </svg><div class="nn-rule"></div><div class="nn-compact-grid"><div><h3>Combine the inputs</h3><p>Trainable: w₁ = 1, w₂ = −1, b = 0<br>Inputs: x₁ = 2, x₂ = 1</p><div class="nn-eq ">z = w₁x₁ + w₂x₂ + b</div><div class="nn-eq small">z = (1)(2) + (−1)(1) + 0 = 1</div><div class="nn-eq small">z = (1)x₁ + (−1)x₂ + 0 = x₁ − x₂</div></div><div><h3>Apply an activation</h3><div class="nn-eq ">h = ReLU(z) = max(0, z)</div><p>0 for z ≤ 0; z for z &gt; 0.</p><div class="nn-eq ">h = max(0, 1) = 1</div></div></div><p class="nn-foot">Nonlinear hidden activations prevent consecutive affine layers from collapsing into one.</p></div></div></div>
+
+        <div class="slide nn-slide no-chrome"><div class="nn-stage"><div class="nn-content"><h2>From one neuron to a network</h2><div class="nn-split "><div><svg viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg" style="height:270px"><g font-size="17" text-anchor="middle"><text x="51" y="22">Inputs</text><text x="250" y="22">Hidden layer</text><text x="449" y="22">Output</text></g>
+<g stroke="#8a8178" stroke-width="1.8" fill="none"><path d="M78 80H223M78 202H223M75 91L227 191M75 191L227 91M277 86L423 133M277 196L423 149"/></g>
+<g fill="#ede8e0" stroke="#1a1a1a" stroke-width="1.6"><circle cx="51" cy="80" r="27"/><circle cx="51" cy="202" r="27"/><circle cx="250" cy="80" r="27"/><circle cx="250" cy="202" r="27"/><circle cx="449" cy="141" r="27"/></g>
+<g class="math" font-size="24" text-anchor="middle"><text x="51" y="88">x₁</text><text x="51" y="210">x₂</text><text x="250" y="88">h₁</text><text x="250" y="210">h₂</text><text x="449" y="149">ŷ</text></g>
+<g font-size="17" text-anchor="middle"><text x="150" y="66">1</text><text x="150" y="224">1</text><text x="102" y="131">−1</text><text x="102" y="160">−1</text><text x="352" y="96">½</text><text x="352" y="193">½</text></g>
+<g font-size="15" text-anchor="middle"><text x="250" y="120">ReLU</text><text x="250" y="241">ReLU</text><text x="449" y="185">Linear</text><text x="250" y="273">b₁ = b₂ = c = 0</text></g></svg><div class="nn-eq small">h₁ = ReLU(x₁ − x₂) = 1</div><div class="nn-eq small">h₂ = ReLU(x₂ − x₁) = 0</div><div class="nn-eq small">ŷ = v₁h₁ + v₂h₂ + c = ½</div></div><div><h3>Write the same network in matrix form</h3><div class="nn-eq "><b>z</b> = W<b>x</b> + <b>b</b></div><div class="nn-eq small">W = <span class="nn-matrix"><span>1</span><span>−1</span><span>−1</span><span>1</span></span>, &nbsp; <b>x</b> = <span class="nn-matrix vec"><span>2</span><span>1</span></span></div><div class="nn-eq small"><b>b</b> = <span class="nn-matrix vec"><span>0</span><span>0</span></span>, &nbsp; <b>v</b> = <span class="nn-matrix vec"><span>½</span><span>½</span></span>, &nbsp; c = 0</div><div class="nn-eq "><b>h</b> = ReLU(<b>z</b>)</div><div class="nn-rule"></div><div class="nn-eq small">ŷ = <b>v</b><sup>T</sup>ReLU(W<b>x</b> + <b>b</b>) + c</div></div></div></div></div></div>
+
+        <div class="slide nn-slide no-chrome"><div class="nn-stage"><div class="nn-content"><h2>Why the hidden layer matters: XOR</h2><p style="margin-bottom:13px">XOR returns 1 when the binary inputs differ, and 0 when they match.</p><div class="nn-xor-grid"><div><h3>Original input space</h3><svg viewBox="0 0 300 248" xmlns="http://www.w3.org/2000/svg" style=""><path d="M48 27V200H250" fill="none" stroke="#8a8178" stroke-width="1.4"/><path d="M48 45H203V200" fill="none" stroke="#b8b0a4" stroke-dasharray="4 4"/><path d="M48 45L203 200M48 200L203 45" stroke="#b8b0a4" stroke-dasharray="4 4"/><circle cx="48" cy="200" r="8.5" fill="#ede8e0" stroke="#1a1a1a" stroke-width="1.6"/><circle cx="203" cy="45" r="8.5" fill="#ede8e0" stroke="#1a1a1a" stroke-width="1.6"/><circle cx="48" cy="45" r="8.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.6"/><circle cx="203" cy="200" r="8.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.6"/><text x="61" y="188" font-size="15">(0,0)</text><text x="217" y="33" font-size="15">(1,1)</text><text x="61" y="33" font-size="15">(0,1)</text><text x="217" y="188" font-size="15">(1,0)</text><text x="25" y="27" font-size="15">x₂</text><text x="252" y="216" font-size="15">x₁</text><text x="48" y="240" font-size="15">○ target 0     ● target 1</text></svg></div><div><h3>Hidden feature space</h3><svg viewBox="0 0 300 248" xmlns="http://www.w3.org/2000/svg" style=""><path d="M48 27V200H250" fill="none" stroke="#8a8178" stroke-width="1.4"/><path d="M48 45H203V200" fill="none" stroke="#b8b0a4" stroke-dasharray="4 4"/><path d="M48 122.5L125.5 200" stroke="#5a5a5a" stroke-width="2" stroke-dasharray="6 4"/><circle cx="48" cy="200" r="8.5" fill="#ede8e0" stroke="#1a1a1a" stroke-width="1.6"/><circle cx="48" cy="45" r="8.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.6"/><circle cx="203" cy="200" r="8.5" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.6"/><text x="61" y="33" font-size="15">(0,1)</text><text x="217" y="188" font-size="15">(1,0)</text><text x="59" y="218" font-size="15">(0,0) × 2</text><text x="119" y="112" font-size="15">h₁ + h₂ = ½</text><text x="25" y="27" font-size="15">h₂</text><text x="252" y="216" font-size="15">h₁</text><text x="66" y="240" font-size="15">A linear boundary now works.</text></svg></div><div><h3>Hidden activations</h3><table class="compact"><thead><tr><th>Input</th><th>h₁</th><th>h₂</th><th>y</th></tr></thead><tbody><tr><td>(0,0)</td><td>0</td><td>0</td><td>0</td></tr><tr><td>(0,1)</td><td>0</td><td>1</td><td>1</td></tr><tr><td>(1,0)</td><td>1</td><td>0</td><td>1</td></tr><tr><td>(1,1)</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div></div><div class="nn-rule"></div><div class="nn-compact-grid"><div><h3>Why an affine function fails</h3><div class="nn-eq small">f(0,0)=0, f(1,0)=f(0,1)=1</div><div class="nn-eq small">⇒ f(1,1)=2 ≠ 0</div></div><div><h3>With v₁ = v₂ = 1 and c = 0</h3><div class="nn-eq ">ŷ = h₁ + h₂ = |x₁ − x₂|</div><p>Exact XOR on binary inputs.</p></div></div></div></div></div>
+
+        <div class="slide nn-slide no-chrome"><div class="nn-stage"><div class="nn-content"><h2>Forward pass and loss</h2><div class="nn-split "><div><h3>One training example</h3><p>Return to the initial output weights of ½.</p><div class="nn-eq "><b>x</b> = (1, 0)<sup>T</sup>, &nbsp; y = 1</div><div class="nn-eq "><b>z</b> = (1, −1)<sup>T</sup></div><div class="nn-eq "><b>h</b> = (1, 0)<sup>T</sup></div><div class="nn-eq ">ŷ = ½(1) + ½(0) = ½</div></div><div><h3>Measure the error</h3><div class="nn-eq ">L = ½(ŷ − y)<sup>2</sup></div><div class="nn-eq ">L = ½(½ − 1)<sup>2</sup> = ⅛</div><div class="nn-rule"></div><div class="nn-eq "><span class="nn-frac"><span>∂L</span><span>∂ŷ</span></span> = ŷ − y = −½</div><div class="nn-eq ">ΔL ≈ <span class="nn-frac"><span>∂L</span><span>∂ŷ</span></span> Δŷ</div><p>Increasing the prediction slightly reduces the loss.</p></div></div></div></div></div>
+
+        <div class="slide nn-slide no-chrome"><div class="nn-stage"><div class="nn-content"><h2>Backpropagation: the chain rule</h2><svg viewBox="0 0 1070 146" xmlns="http://www.w3.org/2000/svg" style="height:150px;flex:none"><defs><marker id="nnfw" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#1a1a1a"/></marker><marker id="nnbw" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#8a8178"/></marker></defs><path d="M82 24H970" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#nnfw)"/><text x="525" y="15" font-size="17" text-anchor="middle">Forward: compute values</text><path d="M970 123H82" stroke="#8a8178" stroke-width="1.7" marker-end="url(#nnbw)"/><text x="525" y="142" font-size="17" text-anchor="middle">Backward: compute gradients</text><text x="80" y="63" text-anchor="middle" font-size="20" class="math">x, W, b</text><text x="80" y="89" text-anchor="middle" font-size="15">Inputs / parameters</text><text x="300" y="63" text-anchor="middle" font-size="20" class="math">z = Wx + b</text><text x="300" y="89" text-anchor="middle" font-size="15">Pre-activation</text><text x="520" y="63" text-anchor="middle" font-size="20" class="math">h = ReLU(z)</text><text x="520" y="89" text-anchor="middle" font-size="15">Activation</text><text x="750" y="63" text-anchor="middle" font-size="20" class="math">ŷ = vᵀh + c</text><text x="750" y="89" text-anchor="middle" font-size="15">Prediction</text><text x="970" y="63" text-anchor="middle" font-size="20" class="math">L = ½(ŷ − y)²</text><text x="970" y="89" text-anchor="middle" font-size="15">Loss</text></svg><div class="nn-rule"></div><div class="nn-compact-grid"><div><h3>Output layer</h3><div class="nn-eq small"><span class="nn-frac"><span>∂L</span><span>∂vᵢ</span></span> = (ŷ − y)hᵢ</div><div class="nn-eq small"><span class="nn-frac"><span>∂L</span><span>∂c</span></span> = ŷ − y</div><p>Gradients: v₁: −½, v₂: 0, c: −½</p><div class="nn-rule"></div><h3>ReLU derivative</h3><p>1 when z &gt; 0; 0 when z &lt; 0.</p></div><div><h3>Hidden layer</h3><div class="nn-eq small"><span class="nn-frac"><span>∂L</span><span>∂zᵢ</span></span> = (ŷ − y)vᵢ ReLU′(zᵢ)</div><div class="nn-eq small"><span class="nn-frac"><span>∂L</span><span>∂z₁</span></span> = (−½)(½)(1) = −¼</div><div class="nn-eq small"><span class="nn-frac"><span>∂L</span><span>∂z₂</span></span> = (−½)(½)(0) = 0</div><div class="nn-eq small"><span class="nn-frac"><span>∂L</span><span>∂wᵢⱼ</span></span> = <span class="nn-frac"><span>∂L</span><span>∂zᵢ</span></span> xⱼ, &nbsp; <span class="nn-frac"><span>∂L</span><span>∂bᵢ</span></span> = <span class="nn-frac"><span>∂L</span><span>∂zᵢ</span></span></div></div></div></div></div></div>
+        <div class="slide nn-slide no-chrome">
+            <div class="nn-stage">
+                <div class="nn-content">
+                    <h2>Gradient descent updates the parameters</h2>
+                    <div class="nn-split wide-left">
+                        <div>
+                            <div class="nn-eq large">&theta;<sub>new</sub> = &theta;<sub>old</sub> &minus; &eta;<span class="nn-frac"><span>&part;L</span><span>&part;&theta;</span></span></div>
+                            <div class="nn-eq">&eta; = &frac14;</div>
+                            <div class="nn-rule"></div>
+                            <div class="nn-eq small">w&#8321;&#8321;<sup>new</sup> = 1 &minus; &frac14;(&minus;&frac14;)</div>
+                            <div class="nn-eq large">= 17/16</div>
+                        </div>
+                        <div>
+                            <table class="compact">
+                                <thead>
+                                    <tr><th>Parameter</th><th>Old</th><th>Gradient</th><th>New</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>w&#8321;&#8321;</td><td>1</td><td>&minus;&frac14;</td><td>17/16</td></tr>
+                                    <tr><td>b&#8321;</td><td>0</td><td>&minus;&frac14;</td><td>1/16</td></tr>
+                                    <tr><td>v&#8321;</td><td>&frac12;</td><td>&minus;&frac12;</td><td>&#8541;</td></tr>
+                                    <tr><td>c</td><td>0</td><td>&minus;&frac12;</td><td>&#8539;</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide nn-slide no-chrome">
+            <div class="nn-stage">
+                <div class="nn-content">
+                    <h2>Did the network learn?</h2>
+                    <div class="nn-split wide-left">
+                        <div>
+                            <h3>Run the same input again</h3>
+                            <div class="nn-eq small">z&#8321; = 17/16 + 1/16 = 9/8</div>
+                            <div class="nn-eq small">h&#8321; = 9/8, &nbsp; h&#8322; = 0</div>
+                            <div class="nn-eq small">&#375; = &#8541;(9/8) + &#8539; = 53/64</div>
+                            <div class="nn-eq small">L = &frac12;(53/64 &minus; 1)<sup>2</sup> = 121/8192</div>
+                        </div>
+                        <div>
+                            <h3>Prediction &nbsp; (target = 1)</h3>
+                            <div class="nn-result-row">
+                                <div><div class="nn-result">0.50</div></div>
+                                <div class="nn-result-arrow">&rarr;</div>
+                                <div><div class="nn-result">0.828</div></div>
+                            </div>
+                            <div class="nn-rule"></div>
+                            <h3 style="margin-top:26px">Loss</h3>
+                            <div class="nn-result-row">
+                                <div><div class="nn-result" style="font-size:65px">0.125</div></div>
+                                <div class="nn-result-arrow">&rarr;</div>
+                                <div><div class="nn-result" style="font-size:65px">0.0148</div></div>
+                            </div>
+                            <p class="nn-result-caption">88.2% reduction in this example&rsquo;s loss</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDES 11-17: TRANSFORMERS & ARCHITECTURE -->
+        <div class="slide nn-slide nn-title no-chrome">
+            <div class="nn-stage">
+                <div class="nn-content">
+                    <h1>2. Transformers</h1>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide nn-slide no-chrome">
+            <div class="nn-stage">
+                <div class="nn-content"><h2>Tokens to probabilities</h2><div class="nn-rule"></div><svg class="diagram" viewBox="0 0 1070 95" role="img" aria-label="Tokens pass through embeddings, repeated transformer blocks, vocabulary projection, and softmax probabilities." xmlns="http://www.w3.org/2000/svg"><text x="87" y="42" text-anchor="middle" font-size="24" style="fill:#1a1a1a" >Tokens</text><text x="87" y="70" text-anchor="middle" font-size="20" style="fill:#5a5a5a" >IDs</text><path d="M174 51L200 51" stroke="#8a8178" stroke-width="1.6" fill="none" /><path d="M192.02 55.16L200 51L192.02 46.84" fill="none" stroke="#8a8178" stroke-width="1.6"/><text x="295" y="42" text-anchor="middle" font-size="24" style="fill:#1a1a1a" >Embedding</text><text x="295" y="70" text-anchor="middle" font-size="20" style="fill:#5a5a5a" >lookup</text><path d="M382 51L415 51" stroke="#8a8178" stroke-width="1.6" fill="none" /><path d="M407.02 55.16L415 51L407.02 46.84" fill="none" stroke="#8a8178" stroke-width="1.6"/><text x="510" y="42" text-anchor="middle" font-size="24" style="fill:#1a1a1a" >Transformer</text><text x="510" y="70" text-anchor="middle" font-size="20" style="fill:#5a5a5a" >blocks × L</text><path d="M597 51L645 51" stroke="#8a8178" stroke-width="1.6" fill="none" /><path d="M637.02 55.16L645 51L637.02 46.84" fill="none" stroke="#8a8178" stroke-width="1.6"/><text x="740" y="42" text-anchor="middle" font-size="24" style="fill:#1a1a1a" >Vocabulary</text><text x="740" y="70" text-anchor="middle" font-size="20" style="fill:#5a5a5a" >projection</text><path d="M827 51L885 51" stroke="#8a8178" stroke-width="1.6" fill="none" /><path d="M877.02 55.16L885 51L877.02 46.84" fill="none" stroke="#8a8178" stroke-width="1.6"/><text x="980" y="42" text-anchor="middle" font-size="24" style="fill:#1a1a1a" >Next-token</text><text x="980" y="70" text-anchor="middle" font-size="20" style="fill:#5a5a5a" >softmax probabilities</text></svg><div class="nn-rule"></div><div class="nn-split" style="gap:50px"><div><svg class="diagram" viewBox="0 0 500 330" role="img" aria-label="Three tokens are mapped to vocabulary IDs, then to rows of an illustrative embedding matrix." xmlns="http://www.w3.org/2000/svg"><text x="52" y="75" text-anchor="middle" font-size="23" style="fill:#1a1a1a" >the</text><path d="M95 68L142 68" stroke="#8a8178" stroke-width="1.6" fill="none" /><path d="M134.02 72.16L142 68L134.02 63.84" fill="none" stroke="#8a8178" stroke-width="1.6"/><text x="163" y="75" text-anchor="middle" font-size="23" style="fill:#1a1a1a" >1</text><path d="M188 68L236 68" stroke="#8a8178" stroke-width="1.6" fill="none" /><path d="M228.02 72.16L236 68L228.02 63.84" fill="none" stroke="#8a8178" stroke-width="1.6"/><rect x="255" y="47" width="69" height="45" fill="#e2dbd1" stroke="#b8b0a4" stroke-width="1.2"/><text x="289.5" y="76" text-anchor="middle" font-size="21" style="fill:#1a1a1a" >0.2</text><rect x="329" y="47" width="69" height="45" fill="#e2dbd1" stroke="#b8b0a4" stroke-width="1.2"/><text x="363.5" y="76" text-anchor="middle" font-size="21" style="fill:#1a1a1a" >−0.1</text><rect x="403" y="47" width="69" height="45" fill="#e2dbd1" stroke="#b8b0a4" stroke-width="1.2"/><text x="437.5" y="76" text-anchor="middle" font-size="21" style="fill:#1a1a1a" >0.7</text><text x="52" y="150" text-anchor="middle" font-size="23" style="fill:#1a1a1a" >lazy</text><path d="M95 143L142 143" stroke="#8a8178" stroke-width="1.6" fill="none" /><path d="M134.02 147.16L142 143L134.02 138.84" fill="none" stroke="#8a8178" stroke-width="1.6"/><text x="163" y="150" text-anchor="middle" font-size="23" style="fill:#1a1a1a" >3</text><path d="M188 143L236 143" stroke="#8a8178" stroke-width="1.6" fill="none" /><path d="M228.02 147.16L236 143L228.02 138.84" fill="none" stroke="#8a8178" stroke-width="1.6"/><rect x="255" y="122" width="69" height="45" fill="#e2dbd1" stroke="#b8b0a4" stroke-width="1.2"/><text x="289.5" y="151" text-anchor="middle" font-size="21" style="fill:#1a1a1a" >−0.4</text><rect x="329" y="122" width="69" height="45" fill="#e2dbd1" stroke="#b8b0a4" stroke-width="1.2"/><text x="363.5" y="151" text-anchor="middle" font-size="21" style="fill:#1a1a1a" >0.8</text><rect x="403" y="122" width="69" height="45" fill="#e2dbd1" stroke="#b8b0a4" stroke-width="1.2"/><text x="437.5" y="151" text-anchor="middle" font-size="21" style="fill:#1a1a1a" >0.1</text><text x="52" y="225" text-anchor="middle" font-size="23" style="fill:#1a1a1a" >dog</text><path d="M95 218L142 218" stroke="#8a8178" stroke-width="1.6" fill="none" /><path d="M134.02 222.16L142 218L134.02 213.84" fill="none" stroke="#8a8178" stroke-width="1.6"/><text x="163" y="225" text-anchor="middle" font-size="23" style="fill:#1a1a1a" >5</text><path d="M188 218L236 218" stroke="#8a8178" stroke-width="1.6" fill="none" /><path d="M228.02 222.16L236 218L228.02 213.84" fill="none" stroke="#8a8178" stroke-width="1.6"/><rect x="255" y="197" width="69" height="45" fill="#e2dbd1" stroke="#b8b0a4" stroke-width="1.2"/><text x="289.5" y="226" text-anchor="middle" font-size="21" style="fill:#1a1a1a" >0.6</text><rect x="329" y="197" width="69" height="45" fill="#e2dbd1" stroke="#b8b0a4" stroke-width="1.2"/><text x="363.5" y="226" text-anchor="middle" font-size="21" style="fill:#1a1a1a" >0.3</text><rect x="403" y="197" width="69" height="45" fill="#e2dbd1" stroke="#b8b0a4" stroke-width="1.2"/><text x="437.5" y="226" text-anchor="middle" font-size="21" style="fill:#1a1a1a" >−0.2</text><text x="52" y="25" text-anchor="middle" font-size="19" style="fill:#5a5a5a" >Token</text><text x="163" y="25" text-anchor="middle" font-size="19" style="fill:#5a5a5a" >ID</text><text x="363" y="25" text-anchor="middle" font-size="19" style="fill:#5a5a5a" >Embedding vector</text></svg></div><div><h3>From text to vectors</h3><div class="nn-eq">E ∈ ℝ<sup>|𝒱| × d</sup></div><div class="nn-eq">X ∈ ℝ<sup>n × d</sup></div><p class="nn-note">n = sequence length, d = hidden width.</p></div></div></div>
+            </div>
+        </div>
+
+        <div class="slide nn-slide no-chrome">
+            <div class="nn-stage">
+                <div class="nn-content"><h2>Token IDs select rows of the embedding matrix</h2><div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center"><img src="serret-fig2.png" alt="The sentence 'the lazy dog' is split into tokens, mapped to vocabulary IDs 1, 3, 5, and each ID selects a row of the embedding matrix to form the input matrix X." style="max-width:88%;max-height:100%;object-fit:contain"></div><p class="nn-foot">Serret (2026, arXiv:2604.00965), Figure 2 &mdash; each token ID selects one row of the embedding matrix E, so the sentence becomes the input matrix X.</p></div>
+            </div>
+        </div>
+
+        <div class="slide nn-slide no-chrome">
+            <div class="nn-stage">
+                <div class="nn-content"><h2>Self-attention: how tokens exchange information</h2><div class="nn-split"><div><h3>Query · Key · Value</h3><div class="nn-eq small">Q = XW<sub>Q</sub>, &nbsp; K = XW<sub>K</sub>, &nbsp; V = XW<sub>V</sub></div><p class="nn-note">Query: what to look for<br>Key: what matches the query<br>Value: information to retrieve</p><div class="nn-rule"></div><div class="nn-eq small">A = softmax(<span class="nn-frac"><span>QK<sup>T</sup></span><span>√d<sub>k</sub></span></span> + M)</div><div class="nn-eq">Y = AV</div><p class="nn-note">Each row of A weights the available tokens. M masks future positions.</p></div><div><svg class="diagram" viewBox="0 0 500 320" role="img" aria-label="Illustrative attention from blue assigns higher weights to boy, eats and blue than the other tokens." xmlns="http://www.w3.org/2000/svg"><text x="50" y="34" text-anchor="middle" font-size="22" style="fill:#1a1a1a" >the</text><path d="M50 46L50 65" stroke="#b8b0a4" stroke-width="1" fill="none" /><rect x="21" y="68" width="58" height="27" fill="#e2dbd1" stroke="#b8b0a4" stroke-width="1.2"/><text x="50" y="88" text-anchor="middle" font-size="18" style="fill:#1a1a1a" >k1</text><rect x="22" y="118" width="56" height="26" fill="none" stroke="#b8b0a4" stroke-width="1.2"/><text x="50" y="137" text-anchor="middle" font-size="18" style="fill:#1a1a1a" >v1</text><rect x="22" y="234.75" width="56" height="9.25" fill="#8a8178" stroke="none" stroke-width="1.2"/><text x="50" y="224.75" text-anchor="middle" font-size="18" style="fill:#1a1a1a" >0.05</text><text x="150" y="34" text-anchor="middle" font-size="22" style="fill:#1a1a1a" >boy</text><path d="M150 46L150 65" stroke="#b8b0a4" stroke-width="1" fill="none" /><rect x="121" y="68" width="58" height="27" fill="#e2dbd1" stroke="#b8b0a4" stroke-width="1.2"/><text x="150" y="88" text-anchor="middle" font-size="18" style="fill:#1a1a1a" >k2</text><rect x="122" y="118" width="56" height="26" fill="none" stroke="#b8b0a4" stroke-width="1.2"/><text x="150" y="137" text-anchor="middle" font-size="18" style="fill:#1a1a1a" >v2</text><rect x="122" y="197.75" width="56" height="46.25" fill="#1a1a1a" stroke="none" stroke-width="1.2"/><text x="150" y="187.75" text-anchor="middle" font-size="18" style="fill:#1a1a1a" >0.25</text><text x="250" y="34" text-anchor="middle" font-size="22" style="fill:#1a1a1a" >eats</text><path d="M250 46L250 65" stroke="#b8b0a4" stroke-width="1" fill="none" /><rect x="221" y="68" width="58" height="27" fill="#e2dbd1" stroke="#b8b0a4" stroke-width="1.2"/><text x="250" y="88" text-anchor="middle" font-size="18" style="fill:#1a1a1a" >k3</text><rect x="222" y="118" width="56" height="26" fill="none" stroke="#b8b0a4" stroke-width="1.2"/><text x="250" y="137" text-anchor="middle" font-size="18" style="fill:#1a1a1a" >v3</text><rect x="222" y="170.0" width="56" height="74.0" fill="#1a1a1a" stroke="none" stroke-width="1.2"/><text x="250" y="160.0" text-anchor="middle" font-size="18" style="fill:#1a1a1a" >0.40</text><text x="350" y="34" text-anchor="middle" font-size="22" style="fill:#1a1a1a" >a</text><path d="M350 46L350 65" stroke="#b8b0a4" stroke-width="1" fill="none" /><rect x="321" y="68" width="58" height="27" fill="#e2dbd1" stroke="#b8b0a4" stroke-width="1.2"/><text x="350" y="88" text-anchor="middle" font-size="18" style="fill:#1a1a1a" >k4</text><rect x="322" y="118" width="56" height="26" fill="none" stroke="#b8b0a4" stroke-width="1.2"/><text x="350" y="137" text-anchor="middle" font-size="18" style="fill:#1a1a1a" >v4</text><rect x="322" y="234.75" width="56" height="9.25" fill="#8a8178" stroke="none" stroke-width="1.2"/><text x="350" y="224.75" text-anchor="middle" font-size="18" style="fill:#1a1a1a" >0.05</text><text x="450" y="15" text-anchor="middle" font-size="16" style="fill:#5a5a5a" >query</text><text x="450" y="34" text-anchor="middle" font-size="22" style="fill:#1a1a1a" >blue</text><path d="M450 46L450 65" stroke="#b8b0a4" stroke-width="1" fill="none" /><rect x="421" y="68" width="58" height="27" fill="#e2dbd1" stroke="#b8b0a4" stroke-width="1.2"/><text x="450" y="88" text-anchor="middle" font-size="18" style="fill:#1a1a1a" >k5</text><rect x="422" y="118" width="56" height="26" fill="none" stroke="#b8b0a4" stroke-width="1.2"/><text x="450" y="137" text-anchor="middle" font-size="18" style="fill:#1a1a1a" >v5</text><rect x="422" y="197.75" width="56" height="46.25" fill="#1a1a1a" stroke="none" stroke-width="1.2"/><text x="450" y="187.75" text-anchor="middle" font-size="18" style="fill:#1a1a1a" >0.25</text><path d="M15 244L485 244" stroke="#b8b0a4" stroke-width="1" fill="none" /><text x="250" y="280" text-anchor="middle" font-size="21" style="fill:#1a1a1a" >Possible continuation: lollipop</text></svg></div></div></div>
+            </div>
+        </div>
+
+        <div class="slide nn-slide no-chrome">
+            <div class="nn-stage">
+                <div class="nn-content"><h2>RoPE: encoding where tokens occur</h2><div class="nn-split"><div><svg class="diagram" viewBox="0 0 490 330" role="img" aria-label="Rotating the same example vector at two different token positions preserves its norm and changes its orientation." xmlns="http://www.w3.org/2000/svg"><path d="M40 160L210 160" stroke="#b8b0a4" stroke-width="1" fill="none" /><path d="M125 75L125 245" stroke="#b8b0a4" stroke-width="1" fill="none" /><circle cx="125" cy="160" r="75" fill="none" stroke="#b8b0a4" stroke-dasharray="4 5"/><path d="M125 160L200 160" stroke="#8a8178" stroke-width="1.5" fill="none" /><path d="M192.02 164.16L200 160L192.02 155.84" fill="none" stroke="#8a8178" stroke-width="1.5"/><path d="M125 160L192.97308402774874 128.30363036944755" stroke="#1a1a1a" stroke-width="2.5" fill="none" /><path d="M187.49 135.44L192.97308402774874 128.30363036944755L183.98 127.91" fill="none" stroke="#1a1a1a" stroke-width="2.5"/><path d="M155 160 A30 30 0 0 0 152.19 147.32" stroke="#8a8178" fill="none" stroke-width="1.5"/><text x="125" y="280" text-anchor="middle" font-size="22" style="fill:#1a1a1a" >Position i</text><text x="125" y="310" text-anchor="middle" font-size="17" style="fill:#5a5a5a" >Same vector length</text><path d="M280 160L450 160" stroke="#b8b0a4" stroke-width="1" fill="none" /><path d="M365 75L365 245" stroke="#b8b0a4" stroke-width="1" fill="none" /><circle cx="365" cy="160" r="75" fill="none" stroke="#b8b0a4" stroke-dasharray="4 5"/><path d="M365 160L440 160" stroke="#8a8178" stroke-width="1.5" fill="none" /><path d="M432.02 164.16L440 160L432.02 155.84" fill="none" stroke="#8a8178" stroke-width="1.5"/><path d="M365 160L390.65151074942514 89.52305344105687" stroke="#1a1a1a" stroke-width="2.5" fill="none" /><path d="M391.83 98.45L390.65151074942514 89.52305344105687L384.02 95.60" fill="none" stroke="#1a1a1a" stroke-width="2.5"/><path d="M395 160 A30 30 0 0 0 375.26 131.81" stroke="#8a8178" fill="none" stroke-width="1.5"/><text x="365" y="280" text-anchor="middle" font-size="22" style="fill:#1a1a1a" >Position j</text><text x="365" y="310" text-anchor="middle" font-size="17" style="fill:#5a5a5a" >Same vector length</text></svg><p class="nn-note" style="text-align:center">Illustration of one two-dimensional component.</p></div><div><h3>Rotary position embeddings</h3><p >Rotate pairs of query and key coordinates by position-dependent angles.</p><div class="nn-eq">q̃<sub>i</sub> = R<sub>i</sub>q<sub>i</sub></div><div class="nn-eq">k̃<sub>j</sub> = R<sub>j</sub>k<sub>j</sub></div><div class="nn-rule"></div><div class="nn-eq small">q̃<sub>i</sub><sup>T</sup>k̃<sub>j</sub> = q<sub>i</sub><sup>T</sup>R<sub>j−i</sub>k<sub>j</sub></div><p class="nn-note">Attention can depend on relative position.<br>Different coordinate pairs rotate at different frequencies.</p></div></div></div>
+            </div>
+        </div>
+
+        <div class="slide nn-slide no-chrome">
+            <div class="nn-stage">
+                <div class="nn-content"><h2>The transformer block: attention and MLPs</h2><div class="nn-split" style="grid-template-columns:.86fr 1.14fr;gap:44px"><div><svg class="diagram" viewBox="0 0 420 418" role="img" aria-label="Simplified pre-normalization decoder block with residual connections around self-attention and MLP." xmlns="http://www.w3.org/2000/svg"><text x="185" y="42" text-anchor="middle" font-size="22" style="fill:#1a1a1a" >Token states X</text><path d="M185 54L185 102" stroke="#8a8178" stroke-width="1.6" fill="none" /><path d="M180.84 94.02L185 102L189.16 94.02" fill="none" stroke="#8a8178" stroke-width="1.6"/><text x="185" y="128" text-anchor="middle" font-size="22" style="fill:#1a1a1a" >Norm + self-attention</text><path d="M185 140L185 188" stroke="#8a8178" stroke-width="1.6" fill="none" /><path d="M180.84 180.02L185 188L189.16 180.02" fill="none" stroke="#8a8178" stroke-width="1.6"/><text x="185" y="214" text-anchor="middle" font-size="22" style="fill:#1a1a1a" >Residual addition</text><path d="M185 226L185 274" stroke="#8a8178" stroke-width="1.6" fill="none" /><path d="M180.84 266.02L185 274L189.16 266.02" fill="none" stroke="#8a8178" stroke-width="1.6"/><text x="185" y="300" text-anchor="middle" font-size="22" style="fill:#1a1a1a" >Norm + MLP</text><path d="M185 312L185 360" stroke="#8a8178" stroke-width="1.6" fill="none" /><path d="M180.84 352.02L185 360L189.16 352.02" fill="none" stroke="#8a8178" stroke-width="1.6"/><text x="185" y="386" text-anchor="middle" font-size="22" style="fill:#1a1a1a" >Residual addition</text><path d="M185 49H358V205H310" fill="none" stroke="#8a8178" stroke-width="1.6"/><path d="M310 205L284 205" stroke="#8a8178" stroke-width="1.6" fill="none" /><path d="M291.98 200.84L284 205L291.98 209.16" fill="none" stroke="#8a8178" stroke-width="1.6"/><path d="M185 221H358V377H310" fill="none" stroke="#8a8178" stroke-width="1.6"/><path d="M310 377L284 377" stroke="#8a8178" stroke-width="1.6" fill="none" /><path d="M291.98 372.84L284 377L291.98 381.16" fill="none" stroke="#8a8178" stroke-width="1.6"/><text x="359" y="110" text-anchor="middle" font-size="16" style="fill:#5a5a5a" >skip</text><text x="359" y="282" text-anchor="middle" font-size="16" style="fill:#5a5a5a" >skip</text></svg><p class="nn-note" style="text-align:center">A simplified pre-norm decoder block</p></div><div><h3>Attention mixes information across tokens.</h3><p class="nn-note">The MLP transforms each token independently.</p><div class="nn-eq small">MLP(x) = W<sub>2</sub> φ(W<sub>1</sub>x+b<sub>1</sub>)+b<sub>2</sub></div><p class="nn-note">Expand → nonlinearity → project back.</p><div class="nn-rule"></div><h3>Mixture of Experts (MoE)</h3><div style="width:385px;margin:auto"><svg class="diagram" viewBox="0 0 492 330" role="img" aria-label="A learned router selects two of four example MLP experts; their outputs are combined." xmlns="http://www.w3.org/2000/svg"><text x="246" y="27" text-anchor="middle" font-size="21" style="fill:#1a1a1a" >Token state</text><path d="M246 38L246 76" stroke="#8a8178" stroke-width="1.6" fill="none" /><path d="M241.84 68.02L246 76L250.16 68.02" fill="none" stroke="#8a8178" stroke-width="1.6"/><text x="246" y="96" text-anchor="middle" font-size="22" style="fill:#1a1a1a" >Learned router</text><path d="M246 105L60 158" stroke="#b8b0a4" stroke-width="1" fill="none" stroke-dasharray="4 5"/><rect x="12" y="158" width="96" height="50" fill="none" stroke="#b8b0a4" stroke-width="1.2"/><text x="60" y="189" text-anchor="middle" font-size="18" style="fill:#5a5a5a" >MLP 1</text><path d="M246 105L182 158" stroke="#1a1a1a" stroke-width="2" fill="none" /><rect x="134" y="158" width="96" height="50" fill="#e2dbd1" stroke="#1a1a1a" stroke-width="1.2"/><text x="182" y="189" text-anchor="middle" font-size="18" style="fill:#1a1a1a" >MLP 2</text><path d="M182 208L246 251" stroke="#1a1a1a" stroke-width="1.8" fill="none" /><path d="M237.06 250.00L246 251L241.69 243.10" fill="none" stroke="#1a1a1a" stroke-width="1.8"/><path d="M246 105L304 158" stroke="#b8b0a4" stroke-width="1" fill="none" stroke-dasharray="4 5"/><rect x="256" y="158" width="96" height="50" fill="none" stroke="#b8b0a4" stroke-width="1.2"/><text x="304" y="189" text-anchor="middle" font-size="18" style="fill:#5a5a5a" >MLP 3</text><path d="M246 105L426 158" stroke="#1a1a1a" stroke-width="2" fill="none" /><rect x="378" y="158" width="96" height="50" fill="#e2dbd1" stroke="#1a1a1a" stroke-width="1.2"/><text x="426" y="189" text-anchor="middle" font-size="18" style="fill:#1a1a1a" >MLP 4</text><path d="M426 208L246 251" stroke="#1a1a1a" stroke-width="1.8" fill="none" /><path d="M252.80 245.10L246 251L254.73 253.19" fill="none" stroke="#1a1a1a" stroke-width="1.8"/><text x="246" y="281" text-anchor="middle" font-size="19" style="fill:#1a1a1a" >Weighted sum of selected outputs</text><text x="246" y="310" text-anchor="middle" font-size="17" style="fill:#5a5a5a" >Illustration: 2 of 4 experts selected; dashed = inactive</text></svg></div></div></div></div>
+            </div>
+        </div>
+
+        <div class="slide nn-slide no-chrome">
+            <div class="nn-stage">
+                <div class="nn-content"><h2>Autoregressive decoding and the KV cache</h2><div class="nn-split" style="grid-template-columns:1.15fr .85fr;gap:40px;align-items:start"><div><h3>Generate one token at a time</h3><svg class="diagram" viewBox="0 0 660 300" role="img" aria-label="Autoregressive decoding appends one chosen token per iteration." xmlns="http://www.w3.org/2000/svg"><rect x="18" y="34" width="80" height="40" fill="none" stroke="#b8b0a4" stroke-width="1.2"/><text x="58" y="60" text-anchor="middle" font-size="20" style="fill:#1a1a1a" >the</text><rect x="106" y="34" width="80" height="40" fill="none" stroke="#b8b0a4" stroke-width="1.2"/><text x="146" y="60" text-anchor="middle" font-size="20" style="fill:#1a1a1a" >boy</text><rect x="194" y="34" width="80" height="40" fill="#e2dbd1" stroke="#b8b0a4" stroke-width="1.2"/><text x="234" y="60" text-anchor="middle" font-size="20" style="fill:#1a1a1a" >eats</text><path d="M468 54L545 54" stroke="#8a8178" stroke-width="1.6" fill="none" /><path d="M537.02 58.16L545 54L537.02 49.84" fill="none" stroke="#8a8178" stroke-width="1.6"/><text x="600" y="60" text-anchor="middle" font-size="25" style="fill:#1a1a1a" >a</text><rect x="18" y="112" width="80" height="40" fill="none" stroke="#b8b0a4" stroke-width="1.2"/><text x="58" y="138" text-anchor="middle" font-size="20" style="fill:#1a1a1a" >the</text><rect x="106" y="112" width="80" height="40" fill="none" stroke="#b8b0a4" stroke-width="1.2"/><text x="146" y="138" text-anchor="middle" font-size="20" style="fill:#1a1a1a" >boy</text><rect x="194" y="112" width="80" height="40" fill="none" stroke="#b8b0a4" stroke-width="1.2"/><text x="234" y="138" text-anchor="middle" font-size="20" style="fill:#1a1a1a" >eats</text><rect x="282" y="112" width="80" height="40" fill="#e2dbd1" stroke="#b8b0a4" stroke-width="1.2"/><text x="322" y="138" text-anchor="middle" font-size="20" style="fill:#1a1a1a" >a</text><path d="M468 132L545 132" stroke="#8a8178" stroke-width="1.6" fill="none" /><path d="M537.02 136.16L545 132L537.02 127.84" fill="none" stroke="#8a8178" stroke-width="1.6"/><text x="600" y="138" text-anchor="middle" font-size="25" style="fill:#1a1a1a" >blue</text><rect x="18" y="190" width="80" height="40" fill="none" stroke="#b8b0a4" stroke-width="1.2"/><text x="58" y="216" text-anchor="middle" font-size="20" style="fill:#1a1a1a" >the</text><rect x="106" y="190" width="80" height="40" fill="none" stroke="#b8b0a4" stroke-width="1.2"/><text x="146" y="216" text-anchor="middle" font-size="20" style="fill:#1a1a1a" >boy</text><rect x="194" y="190" width="80" height="40" fill="none" stroke="#b8b0a4" stroke-width="1.2"/><text x="234" y="216" text-anchor="middle" font-size="20" style="fill:#1a1a1a" >eats</text><rect x="282" y="190" width="80" height="40" fill="none" stroke="#b8b0a4" stroke-width="1.2"/><text x="322" y="216" text-anchor="middle" font-size="20" style="fill:#1a1a1a" >a</text><rect x="370" y="190" width="80" height="40" fill="#e2dbd1" stroke="#b8b0a4" stroke-width="1.2"/><text x="410" y="216" text-anchor="middle" font-size="20" style="fill:#1a1a1a" >blue</text><path d="M468 210L545 210" stroke="#8a8178" stroke-width="1.6" fill="none" /><path d="M537.02 214.16L545 210L537.02 205.84" fill="none" stroke="#8a8178" stroke-width="1.6"/><text x="600" y="216" text-anchor="middle" font-size="25" style="fill:#1a1a1a" >…</text><text x="300" y="283" text-anchor="middle" font-size="20" style="fill:#5a5a5a" >Append a selected token, then repeat.</text></svg><p class="nn-note">The prompt is processed first (prefill); generation then repeats a next-token forward pass.</p></div><div><h3>Only attend to known tokens</h3><div style="width:240px;margin:auto"><svg class="diagram" viewBox="0 0 290 300" role="img" aria-label="Causal attention mask: lower triangle visible, upper triangle blocked." xmlns="http://www.w3.org/2000/svg"><rect x="66" y="50" width="37" height="37" fill="#1a1a1a" stroke="#b8b0a4" stroke-width="1.2"/><rect x="106" y="50" width="37" height="37" fill="none" stroke="#b8b0a4" stroke-width="1.2"/><rect x="146" y="50" width="37" height="37" fill="none" stroke="#b8b0a4" stroke-width="1.2"/><rect x="186" y="50" width="37" height="37" fill="none" stroke="#b8b0a4" stroke-width="1.2"/><rect x="226" y="50" width="37" height="37" fill="none" stroke="#b8b0a4" stroke-width="1.2"/><rect x="66" y="90" width="37" height="37" fill="#1a1a1a" stroke="#b8b0a4" stroke-width="1.2"/><rect x="106" y="90" width="37" height="37" fill="#1a1a1a" stroke="#b8b0a4" stroke-width="1.2"/><rect x="146" y="90" width="37" height="37" fill="none" stroke="#b8b0a4" stroke-width="1.2"/><rect x="186" y="90" width="37" height="37" fill="none" stroke="#b8b0a4" stroke-width="1.2"/><rect x="226" y="90" width="37" height="37" fill="none" stroke="#b8b0a4" stroke-width="1.2"/><rect x="66" y="130" width="37" height="37" fill="#1a1a1a" stroke="#b8b0a4" stroke-width="1.2"/><rect x="106" y="130" width="37" height="37" fill="#1a1a1a" stroke="#b8b0a4" stroke-width="1.2"/><rect x="146" y="130" width="37" height="37" fill="#1a1a1a" stroke="#b8b0a4" stroke-width="1.2"/><rect x="186" y="130" width="37" height="37" fill="none" stroke="#b8b0a4" stroke-width="1.2"/><rect x="226" y="130" width="37" height="37" fill="none" stroke="#b8b0a4" stroke-width="1.2"/><rect x="66" y="170" width="37" height="37" fill="#1a1a1a" stroke="#b8b0a4" stroke-width="1.2"/><rect x="106" y="170" width="37" height="37" fill="#1a1a1a" stroke="#b8b0a4" stroke-width="1.2"/><rect x="146" y="170" width="37" height="37" fill="#1a1a1a" stroke="#b8b0a4" stroke-width="1.2"/><rect x="186" y="170" width="37" height="37" fill="#1a1a1a" stroke="#b8b0a4" stroke-width="1.2"/><rect x="226" y="170" width="37" height="37" fill="none" stroke="#b8b0a4" stroke-width="1.2"/><rect x="66" y="210" width="37" height="37" fill="#1a1a1a" stroke="#b8b0a4" stroke-width="1.2"/><rect x="106" y="210" width="37" height="37" fill="#1a1a1a" stroke="#b8b0a4" stroke-width="1.2"/><rect x="146" y="210" width="37" height="37" fill="#1a1a1a" stroke="#b8b0a4" stroke-width="1.2"/><rect x="186" y="210" width="37" height="37" fill="#1a1a1a" stroke="#b8b0a4" stroke-width="1.2"/><rect x="226" y="210" width="37" height="37" fill="#1a1a1a" stroke="#b8b0a4" stroke-width="1.2"/><text x="84" y="38" text-anchor="middle" font-size="17" style="fill:#1a1a1a" >1</text><text x="49" y="75" text-anchor="middle" font-size="17" style="fill:#1a1a1a" >1</text><text x="124" y="38" text-anchor="middle" font-size="17" style="fill:#1a1a1a" >2</text><text x="49" y="115" text-anchor="middle" font-size="17" style="fill:#1a1a1a" >2</text><text x="164" y="38" text-anchor="middle" font-size="17" style="fill:#1a1a1a" >3</text><text x="49" y="155" text-anchor="middle" font-size="17" style="fill:#1a1a1a" >3</text><text x="204" y="38" text-anchor="middle" font-size="17" style="fill:#1a1a1a" >4</text><text x="49" y="195" text-anchor="middle" font-size="17" style="fill:#1a1a1a" >4</text><text x="244" y="38" text-anchor="middle" font-size="17" style="fill:#1a1a1a" >5</text><text x="49" y="235" text-anchor="middle" font-size="17" style="fill:#1a1a1a" >5</text><text x="160" y="22" text-anchor="middle" font-size="20" style="fill:#1a1a1a" >Key position</text><text x="15" y="154" text-anchor="middle" font-size="17" style="fill:#1a1a1a" transform="rotate(-90 15 154)">Query</text><text x="160" y="280" text-anchor="middle" font-size="21" style="fill:#1a1a1a" >Causal mask</text></svg></div><p class="nn-note">Earlier keys and values remain valid.</p></div></div><div class="nn-rule"></div><div class="nn-eq small" style="text-align:center">K<sub>cache</sub> ← [K<sub>past</sub>; k<sub>new</sub>], &nbsp;&nbsp; V<sub>cache</sub> ← [V<sub>past</sub>; v<sub>new</sub>]</div><p class="nn-note" style="text-align:center">Reuse previous K and V; compute only the new token’s projections. Cache size grows with context length.</p></div>
+            </div>
+        </div>
+
+        <div class="slide nn-slide no-chrome">
+            <div class="nn-stage">
+                <div class="nn-content"><h2>Reducing attention memory: GQA and MLA</h2><svg class="diagram" viewBox="0 0 1070 247" role="img" aria-label="Illustration of four query heads, four KV pairs in MHA, two KV pairs in GQA, and one shared latent cache in MLA; MLA content path only." xmlns="http://www.w3.org/2000/svg"><text x="178" y="27" text-anchor="middle" font-size="26" style="fill:#1a1a1a" >MHA</text><circle cx="50" cy="77" r="18" fill="#ede8e0" stroke="#1a1a1a" stroke-width="1.4"/><text x="50" y="83" text-anchor="middle" font-size="15" style="fill:#1a1a1a" >Q1</text><path d="M50 96L50 144" stroke="#8a8178" stroke-width="1.6" fill="none" /><path d="M45.84 136.02L50 144L54.16 136.02" fill="none" stroke="#8a8178" stroke-width="1.6"/><rect x="19" y="148" width="62" height="42" fill="#e2dbd1" stroke="#b8b0a4" stroke-width="1.2"/><text x="50" y="175" text-anchor="middle" font-size="17" style="fill:#1a1a1a" >K,V</text><circle cx="135" cy="77" r="18" fill="#ede8e0" stroke="#1a1a1a" stroke-width="1.4"/><text x="135" y="83" text-anchor="middle" font-size="15" style="fill:#1a1a1a" >Q2</text><path d="M135 96L135 144" stroke="#8a8178" stroke-width="1.6" fill="none" /><path d="M130.84 136.02L135 144L139.16 136.02" fill="none" stroke="#8a8178" stroke-width="1.6"/><rect x="104" y="148" width="62" height="42" fill="#e2dbd1" stroke="#b8b0a4" stroke-width="1.2"/><text x="135" y="175" text-anchor="middle" font-size="17" style="fill:#1a1a1a" >K,V</text><circle cx="220" cy="77" r="18" fill="#ede8e0" stroke="#1a1a1a" stroke-width="1.4"/><text x="220" y="83" text-anchor="middle" font-size="15" style="fill:#1a1a1a" >Q3</text><path d="M220 96L220 144" stroke="#8a8178" stroke-width="1.6" fill="none" /><path d="M215.84 136.02L220 144L224.16 136.02" fill="none" stroke="#8a8178" stroke-width="1.6"/><rect x="189" y="148" width="62" height="42" fill="#e2dbd1" stroke="#b8b0a4" stroke-width="1.2"/><text x="220" y="175" text-anchor="middle" font-size="17" style="fill:#1a1a1a" >K,V</text><circle cx="305" cy="77" r="18" fill="#ede8e0" stroke="#1a1a1a" stroke-width="1.4"/><text x="305" y="83" text-anchor="middle" font-size="15" style="fill:#1a1a1a" >Q4</text><path d="M305 96L305 144" stroke="#8a8178" stroke-width="1.6" fill="none" /><path d="M300.84 136.02L305 144L309.16 136.02" fill="none" stroke="#8a8178" stroke-width="1.6"/><rect x="274" y="148" width="62" height="42" fill="#e2dbd1" stroke="#b8b0a4" stroke-width="1.2"/><text x="305" y="175" text-anchor="middle" font-size="17" style="fill:#1a1a1a" >K,V</text><text x="178" y="220" text-anchor="middle" font-size="18" style="fill:#5a5a5a" >Separate KV per head</text><path d="M356 9L356 239" stroke="#b8b0a4" stroke-width="1" fill="none" /><text x="534" y="27" text-anchor="middle" font-size="26" style="fill:#1a1a1a" >GQA</text><circle cx="406" cy="77" r="18" fill="#ede8e0" stroke="#1a1a1a" stroke-width="1.4"/><text x="406" y="83" text-anchor="middle" font-size="15" style="fill:#1a1a1a" >Q1</text><path d="M406 96L448.5 144" stroke="#8a8178" stroke-width="1.6" fill="none" /><path d="M440.10 140.78L448.5 144L446.32 135.27" fill="none" stroke="#8a8178" stroke-width="1.6"/><circle cx="491" cy="77" r="18" fill="#ede8e0" stroke="#1a1a1a" stroke-width="1.4"/><text x="491" y="83" text-anchor="middle" font-size="15" style="fill:#1a1a1a" >Q2</text><path d="M491 96L448.5 144" stroke="#8a8178" stroke-width="1.6" fill="none" /><path d="M450.68 135.27L448.5 144L456.90 140.78" fill="none" stroke="#8a8178" stroke-width="1.6"/><circle cx="576" cy="77" r="18" fill="#ede8e0" stroke="#1a1a1a" stroke-width="1.4"/><text x="576" y="83" text-anchor="middle" font-size="15" style="fill:#1a1a1a" >Q3</text><path d="M576 96L618.5 144" stroke="#8a8178" stroke-width="1.6" fill="none" /><path d="M610.10 140.78L618.5 144L616.32 135.27" fill="none" stroke="#8a8178" stroke-width="1.6"/><circle cx="661" cy="77" r="18" fill="#ede8e0" stroke="#1a1a1a" stroke-width="1.4"/><text x="661" y="83" text-anchor="middle" font-size="15" style="fill:#1a1a1a" >Q4</text><path d="M661 96L618.5 144" stroke="#8a8178" stroke-width="1.6" fill="none" /><path d="M620.68 135.27L618.5 144L626.90 140.78" fill="none" stroke="#8a8178" stroke-width="1.6"/><rect x="401.5" y="148" width="94" height="42" fill="#e2dbd1" stroke="#b8b0a4" stroke-width="1.2"/><text x="448.5" y="175" text-anchor="middle" font-size="17" style="fill:#1a1a1a" >K,V</text><rect x="571.5" y="148" width="94" height="42" fill="#e2dbd1" stroke="#b8b0a4" stroke-width="1.2"/><text x="618.5" y="175" text-anchor="middle" font-size="17" style="fill:#1a1a1a" >K,V</text><text x="534" y="220" text-anchor="middle" font-size="18" style="fill:#5a5a5a" >Share KV across groups</text><path d="M712 9L712 239" stroke="#b8b0a4" stroke-width="1" fill="none" /><text x="890" y="27" text-anchor="middle" font-size="26" style="fill:#1a1a1a" >MLA</text><circle cx="762" cy="77" r="18" fill="#ede8e0" stroke="#1a1a1a" stroke-width="1.4"/><text x="762" y="83" text-anchor="middle" font-size="15" style="fill:#1a1a1a" >Q1</text><path d="M762 96L890 144" stroke="#8a8178" stroke-width="1.3" fill="none" /><circle cx="847" cy="77" r="18" fill="#ede8e0" stroke="#1a1a1a" stroke-width="1.4"/><text x="847" y="83" text-anchor="middle" font-size="15" style="fill:#1a1a1a" >Q2</text><path d="M847 96L890 144" stroke="#8a8178" stroke-width="1.3" fill="none" /><circle cx="932" cy="77" r="18" fill="#ede8e0" stroke="#1a1a1a" stroke-width="1.4"/><text x="932" y="83" text-anchor="middle" font-size="15" style="fill:#1a1a1a" >Q3</text><path d="M932 96L890 144" stroke="#8a8178" stroke-width="1.3" fill="none" /><circle cx="1017" cy="77" r="18" fill="#ede8e0" stroke="#1a1a1a" stroke-width="1.4"/><text x="1017" y="83" text-anchor="middle" font-size="15" style="fill:#1a1a1a" >Q4</text><path d="M1017 96L890 144" stroke="#8a8178" stroke-width="1.3" fill="none" /><rect x="807" y="148" width="166" height="42" fill="#e2dbd1" stroke="#b8b0a4" stroke-width="1.2"/><text x="890" y="175" text-anchor="middle" font-size="19" style="fill:#1a1a1a" >Latent C</text><text x="890" y="220" text-anchor="middle" font-size="18" style="fill:#5a5a5a" >Learn compact KV representation</text></svg><div class="nn-rule"></div><div class="nn-xor-grid"><div><h3>Standard MHA</h3><div class="nn-eq small">2Hnd<sub>h</sub></div><p class="nn-note">KV elements per layer<br>H query heads, n tokens.</p></div><div><h3>Grouped-query attention</h3><div class="nn-eq small">2Gnd<sub>h</sub></div><p class="nn-note">G KV heads; G &lt; H.<br>64 query heads, 8 KV heads: 8× smaller cache than MHA.</p><p class="nn-note" style="margin-top:14px">G = 1 recovers multi-query attention (MQA): one KV pair for all heads.</p></div><div><h3>Multi-head latent attention</h3><div class="nn-eq small">C = XW<sub>D</sub></div><div class="nn-eq small">K<sub>c</sub> = CW<sub>UK</sub>, &nbsp; V<sub>c</sub> = CW<sub>UV</sub></div><p class="nn-note">Cache C, plus a small positional key in DeepSeek-style MLA.</p></div></div><p class="nn-foot">GQA and MLA reduce cache storage. MoE reduces active feed-forward computation per token.</p></div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: PAPERS READ VS REPRODUCED + COMPUTE -->
+        <div class="slide">
+            <div class="stack-slide">
+                <h2>Papers read and results reproduced</h2>
+                <div class="two-col-even" style="height: auto; align-items: start; margin-top: 1vh;">
+                    <div>
+                        <div class="paper-group">
+                            <h3>Math &amp; Attention</h3>
+                            <ul>
+                                <li>Vaswani et al. (2017) &mdash; <em>Attention Is All You Need</em> <span class="status-tag">Read</span></li>
+                                <li>Serret (2026, arXiv:2604.00965) &mdash; <em>Transformers for Applied Mathematicians</em> <span class="status-tag">Read</span></li>
+                                <li>Zweiger, Fu, Guo, Kim (ICML 2026) &mdash; <em>Fast KV Compaction via Attention Matching</em> <span class="status-tag done">20-slide talk</span></li>
+                            </ul>
+                        </div>
+                        <div class="paper-group">
+                            <h3>Quantization &amp; Reliability</h3>
+                            <ul>
+                                <li>Nagel et al. (2021) &mdash; <em>White Paper on Neural Network Quantization</em> <span class="status-tag done">Hand math</span></li>
+                                <li>Lin et al. (MLSys 2024) &mdash; <em>AWQ</em> &middot; Kim et al. (ICML 2025) &mdash; <em>GuidedQuant</em> <span class="status-tag">Read</span></li>
+                                <li>Dutta et al. (NeurIPS 2024) &mdash; <em>Accuracy is Not All You Need</em> <span class="status-tag done">Paired flips</span></li>
+                                <li>Jang et al. (2026) &mdash; <em>Flat Score, Amplified Failures</em> <span class="status-tag done">Error audit</span></li>
+                                <li>Lian et al. (2026) &mdash; <em>Quantization Inflates Reasoning</em> &middot; Kharinaev et al. (2025) <span class="status-tag">Read</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="paper-group">
+                            <h3>Post-Training &amp; RL</h3>
+                            <ul>
+                                <li>Dettmers et al. (NeurIPS 2023) &mdash; <em>QLoRA</em> <span class="status-tag done">Hand math + Pendulum</span></li>
+                                <li>Krishnan et al. (2022, <em>QuaRL</em>) &middot; Kresse &amp; Lampert (L4DC 2026) <span class="status-tag done">CartPole + Pendulum</span></li>
+                                <li>Jin et al. (2025, <em>Search-R1</em>) &middot; Xiong et al. (2026, <em>RAG-Gym</em>) <span class="status-tag done">Adapted</span></li>
+                            </ul>
+                        </div>
+                        <div class="paper-group">
+                            <h3>Edge, Merging &amp; Maritime</h3>
+                            <ul>
+                                <li>Guainazzo et al. (Sensors 2026) &mdash; <em>MarineChat</em> <span class="status-tag done">Local baseline</span></li>
+                                <li>Ren et al. (2026, <em>MARTIAN</em>) &middot; Amini et al. (2025, <em>LFM2</em>) &middot; Markewich &amp; Suo (2026, <em>OCRia-nano-1</em>) <span class="status-tag">Read</span></li>
+                                <li>Sukhbaatar et al. (2024, <em>BTX</em>) &middot; Yadav et al. (2023, <em>TIES-Merging</em>) &middot; Goddard et al. (2025, <em>MergeKit</em>) <span class="status-tag">Read</span></li>
+                                <li>Huang &amp; Radenkovic (2025, <em>DTN Relay MLP</em>) &middot; Lin et al. (2026, <em>Smart Port IoT RL</em>) <span class="status-tag">Read</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="refs" style="margin-top: 1.4vh; padding-top: 1.4vh; border-top: 1px solid var(--line);">
+                    Textbook: Philip Kiely, <em>Inference Engineering</em> (2026, Chapters 0&ndash;7; 19 pages of handwritten notes). Compute: Apple M4 (24 GiB), Colby College HPC (limited use), Google Cloud, and Tinker.
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: TRANSFORMER MATH & FAST KV COMPACTION -->
+        <div class="slide">
+            <div class="geo-decoration" style="right: -12vw; bottom: -14vw; width: 32vw; height: 32vw; opacity: 0.25;"></div>
+            <div class="two-col">
+                <div>
+                    <h2>Attention math and KV compaction</h2>
+                    <p style="margin-bottom: 2vh;">Serret (2026) writes attention, KV caching, GQA, and Latent Attention in clean linear algebra. During decode, the KV cache grows linearly with context length and fills local RAM.</p>
+                    <p style="margin-bottom: 2.2vh;">Zweiger et al. (ICML 2026) shrink <code>T</code> cached tokens into <code>t &lt; T</code> entries per head in closed form, with no gradient descent. Adding a bias <code>&beta;</code> keeps the old block&rsquo;s attention weight intact when new tokens arrive.</p>
+                    <ul class="eq-list">
+                        <li>
+                            <span class="eq-formula">O = (&Sigma; a<sub>j</sub>v<sub>j</sub>) / M</span>
+                            <span class="eq-note">Match local output</span>
+                        </li>
+                        <li>
+                            <span class="eq-formula">M = &Sigma; exp(q&middot;k<sub>j</sub> + &beta;<sub>j</sub>)</span>
+                            <span class="eq-note">Match attention mass (NNLS)</span>
+                        </li>
+                    </ul>
+                    <div class="refs">Vaswani et al. (2017) &middot; Serret (2026, arXiv:2604.00965) &middot; Zweiger, Fu, Guo, Kim (ICML 2026, arXiv:2602.16284)</div>
+                </div>
+                <div>
+                    <div class="small-cap" style="margin-bottom: 1.6vh;">Worked scalar check from my 20-slide talk</div>
+                    <table class="clean-table" style="margin-bottom: 2.8vh;">
+                        <thead>
+                            <tr>
+                                <th>Cache</th>
+                                <th>Stored values</th>
+                                <th>Mass M</th>
+                                <th>After new token (<span style="text-transform: none;">v = 1</span>)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Full (4 entries)</td>
+                                <td>2, 4, 6, 8</td>
+                                <td>4</td>
+                                <td>(20 + 1) / 5 = 4.2</td>
+                            </tr>
+                            <tr>
+                                <td>Compact, no &beta;</td>
+                                <td>5</td>
+                                <td>1</td>
+                                <td>(5 + 1) / 2 = 3.0</td>
+                            </tr>
+                            <tr class="emph">
+                                <td>Compact, &beta; = ln 4</td>
+                                <td>5 (weight 4)</td>
+                                <td>4</td>
+                                <td>(4&times;5 + 1) / 5 = 4.2</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="stats-row" style="margin-top: 0;">
+                        <div class="stat-item">
+                            <h4>20&times;</h4>
+                            <span>Smaller cache on Qwen3-4B</span>
+                        </div>
+                        <div class="stat-item">
+                            <h4>&minus;1.0 pp</h4>
+                            <span>QuALITY accuracy change</span>
+                        </div>
+                        <div class="stat-item">
+                            <h4>13 / 30</h4>
+                            <span>2k compacted = 8k full (AIME)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: QUANTIZATION MATH & DECISION STABILITY -->
+        <div class="slide">
+            <div class="geo-decoration" style="right: -10vw; top: -12vw; width: 30vw; height: 30vw; opacity: 0.25;"></div>
+            <div class="two-col">
+                <div>
+                    <h2>When rounding flips a decision</h2>
+                    <p style="margin-bottom: 2.6vh;">Rounding weights shifts output scores by some error &epsilon;. When the gap between the top two scores stays above 2&epsilon;, the winning class cannot change.</p>
+                    <ul class="eq-list">
+                        <li>
+                            <span class="eq-formula">w&#770; = s &middot; q + m</span>
+                            <span class="eq-note">Affine reconstruction</span>
+                        </li>
+                        <li>
+                            <span class="eq-formula">|Q(w) &minus; w| &le; &Delta; / 2</span>
+                            <span class="eq-note">Rounding error bound</span>
+                        </li>
+                        <li>
+                            <span class="eq-formula">|z<sub>0</sub> &minus; z<sub>1</sub>| &gt; 2&epsilon;</span>
+                            <span class="eq-note">Keeps the winning class</span>
+                        </li>
+                    </ul>
+                    <div class="refs">Nagel et al. (2021) &middot; AWQ, Lin et al. (2024) &middot; Dutta et al. (2024)</div>
+                </div>
+                <div>
+                    <div class="small-cap" style="margin-bottom: 1.8vh;">3-bit hand network &middot; exact rational results</div>
+                    <table class="clean-table" style="margin-bottom: 2.4vh;">
+                        <thead>
+                            <tr>
+                                <th>Input</th>
+                                <th>Gap <span style="text-transform: none;">|z<sub>0</sub> &minus; z<sub>1</sub>|</span></th>
+                                <th>Error <span style="text-transform: none;">2&epsilon;</span></th>
+                                <th>3-bit result</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>A (1, 0)</td>
+                                <td>0.578</td>
+                                <td>0.168</td>
+                                <td>Class 0 &middot; same</td>
+                            </tr>
+                            <tr>
+                                <td>B (0, 1)</td>
+                                <td>0.680</td>
+                                <td>0.226</td>
+                                <td>Class 1 &middot; same</td>
+                            </tr>
+                            <tr class="emph">
+                                <td>C (1, 0.6)</td>
+                                <td>0.027</td>
+                                <td>0.215</td>
+                                <td>0 &rarr; 1 &middot; flipped</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>Input C stays at class 0 at 2 bits, flips at 3 bits, and returns to class 0 at 4 bits. That is why AWQ scales salient 1% weight channels and Dutta et al. track per-question flips alongside aggregate accuracy.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: LOCAL PILOT — QWEN3-1.7B -->
+        <div class="slide">
+            <div class="two-col">
+                <div>
+                    <h2>Compressing <span style="white-space: nowrap;">Qwen3-1.7B</span> locally</h2>
+                    <p style="margin-bottom: 1.8vh;">I quantized Qwen3-1.7B from 16-bit to 4-bit (<code>Q4_K_M</code>) with <code>llama.cpp</code> on an Apple M4 (24 GiB) and ran both versions on 20 frozen BFCL function-calling cases.</p>
+                    <p style="margin-bottom: 1.4vh;">The 4-bit file missed one extra case (<code>simple_python_1</code>): FP16 wrote <code>math.factorial(number=5)</code>, while Q4 wrote <code>math(factorial=5)</code>. Output tokens also rose slightly (1,490 &rarr; 1,595).</p>
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <h4>19 / 20</h4>
+                            <span>FP16 passed</span>
+                        </div>
+                        <div class="stat-item">
+                            <h4>18 / 20</h4>
+                            <span>Q4_K_M passed</span>
+                        </div>
+                        <div class="stat-item">
+                            <h4>&minus;68.5%</h4>
+                            <span>File size</span>
+                        </div>
+                    </div>
+                    <div class="refs">Jang et al. (2026, arXiv:2607.27275) &middot; Lian et al. (2026, arXiv:2606.25519) &middot; Kharinaev et al. (2025)</div>
+                </div>
+                <div>
+                    <div class="chart-container">
+                        <canvas id="qwenChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 9: QUANTIZED RL — CARTPOLE & PENDULUM -->
+        <div class="slide">
+            <div class="two-col">
+                <div>
+                    <h2>Quantization in reinforcement learning</h2>
+                    <ul class="rule-list" style="margin-bottom: 2vh;">
+                        <li><strong>CartPole PPO:</strong> 25k steps raised return from 101 to 500 (50/50 starts). Packing the actor to 4-bit cut size 79% (19.1 KB &rarr; 4.0 KB) and held 199/200 new starts. Extra 25k-step QAT runs often regressed (FP32 342, 8-bit 483, 4-bit 393).</li>
+                        <li><strong>Pendulum SAC (3 seeds, 20k steps):</strong> Untrained &minus;1303 improved to &minus;138.4 (FP32), &minus;137.5 (8-bit QAT), and &minus;136.5 (4-bit QAT), with 84.9% smaller 4-bit actor files (271.7 KB &rarr; 40.9 KB).</li>
+                        <li><strong>NF4 + LoRA pilot:</strong> Freezing a 4-bit NF4 actor and training rank-8 adapters used 84.7% fewer actor weights (10,280 vs. 67,330) and reached &minus;134.5 vs. &minus;135.6 full FP32.</li>
+                    </ul>
+                    <p style="font-size: 0.84rem; color: var(--accent);">Note: My CPU evaluator unpacks weights to FP32, so this measures file size and control behavior, not integer-kernel speed.</p>
+                    <div class="refs">Dettmers et al. (2023, QLoRA) &middot; Krishnan et al. (2022, QuaRL) &middot; Kresse &amp; Lampert (L4DC 2026)</div>
+                </div>
+                <div>
+                    <div class="small-cap" style="margin-bottom: 1.4vh;">Packed actor file size (% of FP32 bytes)</div>
+                    <div class="chart-container" style="height: 46vh;">
+                        <canvas id="rlChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 10: WHY MARITIME? -->
+        <div class="slide">
+            <div class="geo-decoration" style="left: -12vw; bottom: -14vw; width: 32vw; height: 32vw; opacity: 0.25;"></div>
+            <div class="stack-slide">
+                <h2>Why apply this to boats?</h2>
+                <p style="max-width: 56vw; margin-bottom: 4.5vh;">External conversations pointed me toward coastal vessels as a clear learning domain. Offshore boats force every hardware and reliability constraint into one place, and this is purely a research problem for the study.</p>
+                <div class="three-col">
+                    <div class="col-block">
+                        <div class="inline-head">
+                            <span class="num-circle">1</span>
+                            <h3>No internet offshore</h3>
+                        </div>
+                        <p>Once a boat leaves harbor, cloud APIs stop working. Vessels operate inside a delay-tolerant network (DTN) with intermittent links, so models have to run onboard.</p>
+                    </div>
+                    <div class="col-block">
+                        <div class="inline-head">
+                            <span class="num-circle">2</span>
+                            <h3>Tight onboard hardware</h3>
+                        </div>
+                        <p>Small boats run on limited battery power and compact computers like a Raspberry Pi or small PC. Memory footprint and latency decide what fits.</p>
+                    </div>
+                    <div class="col-block">
+                        <div class="inline-head">
+                            <span class="num-circle">3</span>
+                            <h3>Open research space</h3>
+                        </div>
+                        <p>Compared with standard web benchmarks, very few papers study small local models on boats, leaving room to build original experiments.</p>
+                    </div>
+                </div>
+                <div class="refs" style="margin-top: 4.5vh;">Network bridge: Huang &amp; Radenkovic (2025, arXiv:2509.11239), <em>MLP-Based Relay Node Selection for Intelligent Delay-Tolerant Networks</em>.</div>
+            </div>
+        </div>
+
+        <!-- SLIDE 11: THREE ONBOARD TASKS -->
+        <div class="slide">
+            <div class="stack-slide">
+                <h2>Three onboard jobs and local data access</h2>
+                <div class="three-col" style="margin-top: 2.5vh;">
+                    <div class="col-block ink-top">
+                        <h3>1. Engine &amp; vessel health</h3>
+                        <p style="margin-bottom: 1.6vh;">Stream battery voltage, bilge pump activity, and engine heat over <code>SignalK</code> (open marine JSON/WebSocket server on Raspberry Pi).</p>
+                        <p>Store raw logs locally and query them with SQL or <code>ripgrep</code> instead of lossy LLM summaries.</p>
+                    </div>
+                    <div class="col-block">
+                        <h3>2. Port guides &amp; depth charts</h3>
+                        <p style="margin-bottom: 1.6vh;">Search local sailing directions, marina layouts, and tide tables completely offline.</p>
+                        <p>Parse scanned PDFs and tables on CPU with <strong>OCRia-nano-1</strong> (8.1M params, 0.04M script router + LayoutNet, 426 ms/page on one core).</p>
+                    </div>
+                    <div class="col-block">
+                        <h3>3. Deck vision &amp; maneuvering</h3>
+                        <p style="margin-bottom: 1.6vh;">Spot buoys, docks, and nearby craft from an onboard camera without sending video to the cloud.</p>
+                        <p>Requires compact local vision models and bounded response times in tight channels.</p>
+                    </div>
+                </div>
+                <div class="refs" style="margin-top: 5vh;">SignalK (signalk.org) &middot; Markewich &amp; Suo (2026, arXiv:2611.38018), <em>OCRia-nano-1: Fast, Accurate CPU Parsing with 8.1M Parameters</em>.</div>
+            </div>
+        </div>
+
+        <!-- SLIDE 12: MARINECHAT & MARINE-RAG-GYM -->
+        <div class="slide">
+            <div class="two-col">
+                <div>
+                    <h2>MarineChat and my retrieval baseline</h2>
+                    <p style="margin-bottom: 1.8vh;">Guainazzo et al. (Sensors 2026) tested small CPU models on Italian port guides and found weak retrieval accuracy. Borrowing from <em>Search-R1</em> and <em>RAG-Gym</em>, I built <code>marine-rag-gym</code> with explicit search actions and checkable citation rewards (+1 supported answer or abstention, &minus;0.01 search, &minus;0.10 invalid JSON).</p>
+                    <table class="clean-table" style="margin-bottom: 1.8vh;">
+                        <thead>
+                            <tr>
+                                <th>Qwen3-1.7B</th>
+                                <th>Passed (2 passes)</th>
+                                <th>Mean return</th>
+                                <th>Invalid JSON</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>FP16 (4.07 GB)</td>
+                                <td>2/5, 2/5</td>
+                                <td>0.368</td>
+                                <td>0 / 10 eps</td>
+                            </tr>
+                            <tr class="emph">
+                                <td>Q4_K_M (1.28 GB)</td>
+                                <td>1/5, 1/5</td>
+                                <td>0.076</td>
+                                <td>10 / 10 eps</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p style="font-size: 0.85rem;">RL has not run yet. This baseline showed I need strict formatting and a bigger corpus before training adapters.</p>
+                    <div class="refs">Guainazzo et al. (Sensors 2026) &middot; Jin et al. (COLM 2025, Search-R1) &middot; Xiong et al. (Nat. Commun. 2026, RAG-Gym)</div>
+                </div>
+                <div>
+                    <div class="small-cap" style="margin-bottom: 1.2vh;">Verbatim Q4 outputs from marine-rag-gym</div>
+                    <p style="font-size: 0.86rem;"><strong>Golfo Marconi entrance (broken syntax, return &minus;0.13):</strong></p>
+                    <div class="verbatim">{"type":"answer","answer":"Punta di Portofino and Chiavari","citations":["id":"passage-cd21a19db194"]}</div>
+                    <p style="font-size: 0.84rem; margin-bottom: 2.2vh;">Q4 retrieved the right place names, then wrote invalid JSON inside the citation array and lost the episode.</p>
+
+                    <p style="font-size: 0.86rem;"><strong>Missing 2026 Imperia fuel price (valid abstain, return +0.99):</strong></p>
+                    <div class="verbatim muted">{"type":"abstain"}</div>
+                    <p style="font-size: 0.84rem;">After one search, Q4 recognized the price was missing from the snapshot and abstained cleanly.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 13: ONE QUANTIZED MODEL VS TINY SPECIALISTS -->
+        <div class="slide">
+            <div class="stack-slide">
+                <h2>One quantized model vs. tiny specialists</h2>
+                <div class="two-col-even" style="height: auto; align-items: start; margin-top: 2vh;">
+                    <div class="col-block">
+                        <h3>Path A: Quantize one general model</h3>
+                        <ul class="rule-list" style="margin-top: 1.4vh;">
+                            <li><strong>Qwen3-1.7B (Q4_K_M):</strong> 1.28 GB file, 2.46 GB RAM on M4. Fits a laptop, yet still struggles on strict tool/citation syntax.</li>
+                            <li><strong>Inkling-2-Mini (Thinking Machines):</strong> 26.4B total / 3.4B active looped MoE. Strong reasoning, but 17.6 GB in NVFP4 GGUF is still too large for tiny boat boards.</li>
+                            <li><strong>Upside:</strong> Single model in RAM with zero switching delay.</li>
+                        </ul>
+                    </div>
+                    <div class="col-block ink-top">
+                        <h3>Path B: Family of tiny specialists (Liquid AI)</h3>
+                        <ul class="rule-list" style="margin-top: 1.4vh;">
+                            <li><strong>LFM2 hybrid backbone (Amini et al., 2025):</strong> Gated convolutions + GQA run up to 2&times; faster on CPU than comparable dense models.</li>
+                            <li><strong>LFM2.5-VL-450M:</strong> 450M vision model with bounding-box detection (81.28 RefCOCO-M) and tool calls. I tested it on sample images.</li>
+                            <li><strong>Task Nanos:</strong> <code>LFM2-350M-Extract</code>, <code>LFM2-1.2B-RAG</code>, <code>LFM2-1.2B-Tool</code>, plus <code>OCRia-nano-1</code> (8.1M).</li>
+                            <li><strong>Catch:</strong> Running separate models adds a router and weight-swap latency between tasks.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="refs" style="margin-top: 3vh;">Amini et al. (2025, arXiv:2511.23404), <em>LFM2 Technical Report</em> &middot; Liquid AI LFM2.5-VL-450M &amp; Nanos on Hugging Face.</div>
+            </div>
+        </div>
+
+        <!-- SLIDE 14: SOLVING MULTI-MODEL LATENCY — MARTIAN + MERGING + MOE -->
+        <div class="slide">
+            <div class="two-col">
+                <div>
+                    <h2>Solving swap latency: decoupling &amp; merging</h2>
+                    <p style="margin-bottom: 1.8vh;">Ren et al. (2026, <em>MARTIAN</em>) deployed a 14B ship agent on a Jetson AGX Orin (22.4 ms/tok) and found an <strong>Interference Hypothesis</strong>: RAG raised overall maritime accuracy (73.2% &rarr; 81.2%), yet hurt pure-logic COLREGs rules (78.5% &rarr; 77.4%).</p>
+                    <ul class="rule-list">
+                        <li><strong>TIES-Merging (Yadav et al., 2023):</strong> Combines specialist task vectors into one dense model by trimming small changes and resolving sign clashes.</li>
+                        <li><strong>Branch-Train-MiX (Sukhbaatar et al., 2024) &amp; MergeKit:</strong> Packs separately trained specialists into one MoE with token-level routing, trading a small accuracy drop for single-model latency.</li>
+                    </ul>
+                    <div class="refs">Ren et al. (Information 2026) &middot; Sukhbaatar et al. (2024, BTX) &middot; Komatsuzaki et al. (2022) &middot; Yadav et al. (2023) &middot; Goddard et al. (2025)</div>
+                </div>
+                <div>
+                    <div class="small-cap" style="margin-bottom: 1.4vh;">MARTIAN on ship edge hardware: RAG helps recall, hurts COLREGs logic</div>
+                    <div class="chart-container" style="height: 46vh;">
+                        <canvas id="martianChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 15: ADAPTING ZERO-COST VERIFIER LORA + REST TO MARITIME -->
+        <div class="slide">
+            <div class="stack-slide">
+                <h2>Adapting verifier-guided LoRA to maritime</h2>
+                <p style="max-width: 66vw;">Jacob Posel trained an <code>Inkling-2-Mini</code> LoRA for $0 on Tinker using 619 real examples, local 3-model ensemble scoring (92.6% AUC), and a hard logic gate. Zero-KL GRPO collapsed into repetition by step 8, while Rejection-Sampling SFT (ReST) stayed stable. Nikhil R then merged that LoRA to GGUF for local <code>ollama</code> (~27 tok/s).</p>
+                <div class="pipeline">
+                    <div class="pipe-step">
+                        <span class="num-circle">1</span>
+                        <h4>Stage 1 SFT</h4>
+                        <p>Start with 300&ndash;600 audited port-QA and SignalK engine alert examples on Tinker.</p>
+                    </div>
+                    <div class="pipe-step">
+                        <span class="num-circle">2</span>
+                        <h4>Sample &amp; filter (ReST)</h4>
+                        <p>Generate multiple drafts per prompt and drop failures with deterministic code gates.</p>
+                    </div>
+                    <div class="pipe-step">
+                        <span class="num-circle">3</span>
+                        <h4>Maritime logic gates</h4>
+                        <p>Check valid JSON citations, battery-reserve math bounds, and COLREGs rules.</p>
+                    </div>
+                    <div class="pipe-step">
+                        <span class="num-circle ink">4</span>
+                        <h4>Merge to local GGUF</h4>
+                        <p>Joint SFT on real data plus checked winners, then merge and quantize to Q4_K_M for offline use.</p>
+                    </div>
+                </div>
+                <div class="refs" style="margin-top: 3.5vh;">Posel (Nov 2026, poseljacob/Inkling-2-Mini-tweet-v5) &middot; Nikhil R (Dec 2026, GGUF export) &middot; Kim et al. (ICML 2025, GuidedQuant)</div>
+            </div>
+        </div>
+
+        <!-- SLIDE 16: SAFETY, INTERPRETABILITY & FAILURE MODES -->
+        <div class="slide">
+            <div class="two-col-even" style="align-items: start; padding-top: 11vh;">
+                <div>
+                    <h2>Safety &amp; interpretability</h2>
+                    <ul class="rule-list" style="margin-top: 1.5vh;">
+                        <li><strong>Returning to single neurons (Shone &amp; Dunlap, Anthropic Fellows, Nov 2026):</strong> Reading neuron output vectors via J-lens shows under 1% add two unrelated concepts at once, allowing harm detection and steering in open models without retraining.</li>
+                        <li><strong>Closed-form editing (Vernij, Nov 2026, <em>Plato&rsquo;s Imprint</em>):</strong> Transfers 100 facts from Mistral-7B into Qwen2.5-7B with SVD rotation and Woodbury updates, using zero gradient descent (39% recovery, 95% prior retention).</li>
+                        <li><strong>Connection:</strong> Both tie directly back to the single-neuron and linear-algebra math from Week 1.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Failure modes I saw</h2>
+                    <ul class="rule-list" style="margin-top: 1.5vh;">
+                        <li><strong>Syntax breakage under Q4:</strong> In <code>marine-rag-gym</code>, Q4 retrieved exact port facts yet broke citation JSON 10 times out of 10 episodes.</li>
+                        <li><strong>Extra RL regressions:</strong> Continuing PPO on an already strong CartPole actor dropped one 4-bit seed from 499.6 down to 281.3.</li>
+                        <li><strong>Zero-KL RL collapse:</strong> Posel&rsquo;s v2 GRPO run devolved into word loops by step 8. Deterministic code gates catch what loose reward scores miss.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 17: WORK IN PROGRESS — HARBOR NAVIGATION RL GYM -->
+        <div class="slide">
+            <div class="two-col">
+                <div>
+                    <h2>Work in progress:<br>harbor RL gym</h2>
+                    <p style="margin-bottom: 2vh;">This is an early prototype I want to build next, not a finished benchmark. I already audited open marine gyms (<code>gym-sailing</code>, <code>ShipNaviSim</code>, <code>sailboat-gym</code>) and patched a nondeterministic reset bug in <code>gym-sailing 0.2.1</code> so all three variants pass Gymnasium <code>check_env</code>.</p>
+                    <ul class="rule-list">
+                        <li><strong>Reference (Lin, Zhang, &amp; Yuen, Aug 2026, arXiv:2608.11597):</strong> Trains a shared recurrent PPO policy offline via curriculum learning and runs actions onboard IoT port vessels (85.6% success in dense traffic).</li>
+                        <li><strong>Next prototype:</strong> Map one tight harbor channel (such as Boston Back Bay or a Maine marina) with synthetic vessel dynamics and compare FP32 vs. 4-bit trajectories on screen.</li>
+                    </ul>
+                </div>
+                <div class="svg-wrap">
+                    <svg viewBox="0 0 460 350" style="width: 100%; max-width: 460px; height: auto;" aria-label="Conceptual harbor channel schematic">
+                        <!-- Frame -->
+                        <rect x="16" y="16" width="428" height="292" fill="rgba(255,255,255,0.28)" stroke="#b8b0a4" stroke-width="1"/>
+                        <!-- Pier / Marina obstacles -->
+                        <rect x="16" y="16" width="130" height="72" fill="#e2dbd1" stroke="#b8b0a4" stroke-width="1"/>
+                        <rect x="304" y="16" width="140" height="86" fill="#e2dbd1" stroke="#b8b0a4" stroke-width="1"/>
+                        <rect x="16" y="218" width="175" height="90" fill="#e2dbd1" stroke="#b8b0a4" stroke-width="1"/>
+                        <rect x="318" y="210" width="126" height="98" fill="#e2dbd1" stroke="#b8b0a4" stroke-width="1"/>
+                        <!-- Buoys -->
+                        <circle cx="195" cy="145" r="5" fill="#ede8e0" stroke="#8a8178" stroke-width="1.2"/>
+                        <circle cx="268" cy="176" r="5" fill="#ede8e0" stroke="#8a8178" stroke-width="1.2"/>
+                        <!-- Start & Slip -->
+                        <circle cx="62" cy="154" r="5" fill="#1a1a1a"/>
+                        <text x="62" y="176" font-family="Inter, sans-serif" font-size="10" fill="#8a8178" text-anchor="middle" letter-spacing="1">START</text>
+                        <rect x="386" y="142" width="38" height="24" fill="none" stroke="#1a1a1a" stroke-width="1" stroke-dasharray="3 2"/>
+                        <text x="405" y="134" font-family="Inter, sans-serif" font-size="10" fill="#1a1a1a" text-anchor="middle" letter-spacing="1">SLIP</text>
+                        <!-- FP32 path -->
+                        <path d="M 67 154 C 130 152, 165 112, 225 122 C 280 132, 325 154, 386 154" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+                        <!-- 4-bit quantized path -->
+                        <path d="M 67 154 C 128 164, 178 186, 232 162 C 285 138, 330 170, 386 154" fill="none" stroke="#8a8178" stroke-width="1.5" stroke-dasharray="5 4"/>
+                        <!-- Legend -->
+                        <line x1="16" y1="330" x2="40" y2="330" stroke="#1a1a1a" stroke-width="1.6"/>
+                        <text x="48" y="334" font-family="Inter, sans-serif" font-size="11" fill="#5a5a5a">FP32 policy</text>
+                        <line x1="138" y1="330" x2="162" y2="330" stroke="#8a8178" stroke-width="1.5" stroke-dasharray="5 4"/>
+                        <text x="170" y="334" font-family="Inter, sans-serif" font-size="11" fill="#5a5a5a">4-bit policy</text>
+                        <text x="444" y="334" font-family="Inter, sans-serif" font-size="10" fill="#8a8178" text-anchor="end">Conceptual demo target</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 18: NEXT SEMESTER & DISCUSSION -->
+        <div class="slide">
+            <div class="geo-decoration" style="right: -14vw; bottom: -16vw; width: 36vw; height: 36vw; opacity: 0.24;"></div>
+            <div class="two-col">
+                <div>
+                    <h2>Next: tiny field hardware</h2>
+                    <p style="margin-bottom: 2.2vh;">Next semester I want to move these quantized models off my laptop onto real Arduino and Raspberry Pi field units and measure actual RAM, latency, and battery draw.</p>
+                    <ul class="rule-list">
+                        <li><strong>Wildlife camera nodes:</strong> Run a tiny detector locally in the Maine woods to keep only animal frames and sync once a day instead of shipping raw video to Colby HPC.</li>
+                        <li><strong>Lab instrument watchdog:</strong> Place a Raspberry Pi beside a spectrometer to parse local logs and catch setup mistakes early.</li>
+                        <li><strong>SignalK sensor node:</strong> Log power and latency for local filtering under intermittent links.</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="small-cap" style="margin-bottom: 1.8vh;">Questions for discussion</div>
+                    <ul class="q-list">
+                        <li><span class="q-num">01</span>Under a strict onboard RAM cap, does one merged MoE beat a single quantized dense model on mixed vessel tasks?</li>
+                        <li><span class="q-num">02</span>How should a delay-tolerant sensor node split battery budget between local inference and daily radio sync?</li>
+                        <li><span class="q-num">03</span>Which field node (wildlife frames, lab logs, or SignalK telemetry) makes the cleanest first hardware test?</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-dots" id="navDots"></div>
+
+    <div class="nav-arrows">
+        <button class="nav-arrow" id="prevBtn" aria-label="Previous slide">&#8592;</button>
+        <button class="nav-arrow" id="nextBtn" aria-label="Next slide">&#8594;</button>
+    </div>
+
+    <div class="slide-counter">
+        <span id="currentSlide">01</span> / <span id="totalSlides">24</span>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const navDotsContainer = document.getElementById('navDots');
+        let currentSlide = 0;
+
+        document.getElementById('totalSlides').textContent = String(totalSlides).padStart(2, '0');
+
+        slides.forEach((_, i) => {
+            const dot = document.createElement('div');
+            dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+            dot.dataset.slide = String(i);
+            dot.addEventListener('click', () => showSlide(i));
+            navDotsContainer.appendChild(dot);
+        });
+
+        const dots = document.querySelectorAll('.nav-dot');
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+            document.getElementById('currentSlide').textContent = String(index + 1).padStart(2, '0');
+            document.body.classList.toggle('no-chrome', slides[index].classList.contains('no-chrome'));
+            currentSlide = index;
+            if (index === 1) {
+                requestAnimationFrame(drawWindingArrows);
+            }
+        }
+
+        function nextSlide() {
+            showSlide((currentSlide + 1) % totalSlides);
+        }
+
+        function prevSlide() {
+            showSlide((currentSlide - 1 + totalSlides) % totalSlides);
+        }
+
+        document.getElementById('nextBtn').addEventListener('click', nextSlide);
+        document.getElementById('prevBtn').addEventListener('click', prevSlide);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                prevSlide();
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                showSlide(0);
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                showSlide(totalSlides - 1);
+            }
+        });
+
+        function drawWindingArrows() {
+            const stage = document.getElementById('windingStage');
+            const svg = document.getElementById('windingArrows');
+            if (!stage || !svg) return;
+            const sr = stage.getBoundingClientRect();
+            if (sr.width === 0 || sr.height === 0) return;
+
+            svg.setAttribute('viewBox', `0 0 ${sr.width} ${sr.height}`);
+            const box = (id) => {
+                const r = document.getElementById(id).getBoundingClientRect();
+                return {
+                    l: r.left - sr.left,
+                    r: r.right - sr.left,
+                    t: r.top - sr.top,
+                    b: r.bottom - sr.top,
+                    cx: (r.left + r.right) / 2 - sr.left,
+                    cy: (r.top + r.bottom) / 2 - sr.top
+                };
+            };
+
+            const s = [1, 2, 3, 4, 5, 6, 7].map((n) => box('wStep' + n));
+            const padX = 8;
+            const padY = 9;
+
+            const segments = [
+                [s[0].r + padX, s[0].cy, s[1].l - padX, s[1].cy],
+                [s[1].r + padX, s[1].cy, s[2].l - padX, s[2].cy],
+                [s[2].cx, s[2].b + padY, s[3].cx, s[3].t - padY],
+                [s[3].l - padX, s[3].cy, s[4].r + padX, s[4].cy],
+                [s[4].l - padX, s[4].cy, s[5].r + padX, s[5].cy],
+                [s[5].cx, s[5].b + padY, s[5].cx, s[6].t - padY],
+                [s[4].cx, s[4].b + padY, s[4].cx, s[6].t - padY]
+            ];
+
+            const defs = `
+                <defs>
+                    <marker id="cartArrow" viewBox="0 0 10 10" refX="8" refY="5"
+                            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                        <path d="M 1.5 1.5 L 8.5 5 L 1.5 8.5" fill="none" stroke="#8a8178" stroke-width="1.35"/>
+                    </marker>
+                </defs>
+            `;
+
+            const lines = segments.map(([x1, y1, x2, y2], idx) => {
+                const opacity = idx === 6 ? '0.6' : '0.95';
+                return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#8a8178" stroke-width="1.4" stroke-dasharray="4 4" stroke-opacity="${opacity}" marker-end="url(#cartArrow)"/>`;
+            }).join('');
+
+            svg.innerHTML = defs + lines;
+        }
+
+        function updateNnScale() {
+            const sx = (window.innerWidth - 64) / 1200;
+            const sy = (window.innerHeight - 84) / 675;
+            document.documentElement.style.setProperty('--nn-scale', String(Math.min(sx, sy)));
+        }
+
+        window.addEventListener('resize', () => {
+            updateNnScale();
+            drawWindingArrows();
+        });
+        window.addEventListener('load', () => {
+            updateNnScale();
+            drawWindingArrows();
+        });
+
+        const initialHash = parseInt(window.location.hash.replace('#', ''), 10);
+        if (!Number.isNaN(initialHash) && initialHash >= 1 && initialHash <= totalSlides) {
+            slides.forEach((s) => { s.style.transition = 'none'; });
+            showSlide(initialHash - 1);
+            requestAnimationFrame(() => {
+                slides.forEach((s) => { s.style.transition = ''; });
+            });
+        }
+        updateNnScale();
+        drawWindingArrows();
+
+        const chartDefaults = {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        font: { family: 'Inter', size: 11 },
+                        color: '#5a5a5a',
+                        usePointStyle: true,
+                        padding: 18
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: { color: '#e2dbd1', drawBorder: false },
+                    ticks: { font: { family: 'Inter', size: 11 }, color: '#8a8178', padding: 8 }
+                },
+                x: {
+                    grid: { display: false, drawBorder: false },
+                    ticks: { font: { family: 'Inter', size: 12 }, color: '#1a1a1a', padding: 8 }
+                }
+            }
+        };
+
+        // Slide 8: Qwen3-1.7B pilot chart
+        new Chart(document.getElementById('qwenChart').getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels: ['File Size (GB)', 'Peak RAM (GB)', 'Median Time (s)'],
+                datasets: [{
+                    label: 'FP16',
+                    data: [4.07, 4.84, 2.37],
+                    backgroundColor: '#1a1a1a',
+                    borderColor: '#1a1a1a',
+                    borderWidth: 1
+                }, {
+                    label: 'Q4_K_M',
+                    data: [1.28, 2.46, 1.07],
+                    backgroundColor: 'transparent',
+                    borderColor: '#8a8178',
+                    borderWidth: 1.5
+                }]
+            },
+            options: chartDefaults
+        });
+
+        // Slide 9: RL actor packed file size (% of FP32)
+        new Chart(document.getElementById('rlChart').getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels: ['CartPole PPO', 'Pendulum SAC'],
+                datasets: [{
+                    label: 'FP32 (100%)',
+                    data: [100, 100],
+                    backgroundColor: '#1a1a1a',
+                    borderColor: '#1a1a1a',
+                    borderWidth: 1
+                }, {
+                    label: '8-bit Packed',
+                    data: [32.8, null],
+                    backgroundColor: '#b8b0a4',
+                    borderColor: '#8a8178',
+                    borderWidth: 1
+                }, {
+                    label: '4-bit Packed',
+                    data: [21.0, 15.1],
+                    backgroundColor: 'transparent',
+                    borderColor: '#1a1a1a',
+                    borderWidth: 1.5
+                }]
+            },
+            options: {
+                ...chartDefaults,
+                scales: {
+                    ...chartDefaults.scales,
+                    y: {
+                        ...chartDefaults.scales.y,
+                        max: 110,
+                        ticks: {
+                            ...chartDefaults.scales.y.ticks,
+                            callback: (v) => v + '%'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Slide 14: MARTIAN Interference Hypothesis chart
+        new Chart(document.getElementById('martianChart').getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels: ['Overall BM-MCQ', 'Pure-Logic COLREGs'],
+                datasets: [{
+                    label: 'SFT Only',
+                    data: [73.23, 78.53],
+                    backgroundColor: '#1a1a1a',
+                    borderColor: '#1a1a1a',
+                    borderWidth: 1
+                }, {
+                    label: 'SFT + RAG',
+                    data: [81.16, 77.36],
+                    backgroundColor: 'transparent',
+                    borderColor: '#8a8178',
+                    borderWidth: 1.5
+                }]
+            },
+            options: {
+                ...chartDefaults,
+                scales: {
+                    ...chartDefaults.scales,
+                    y: {
+                        ...chartDefaults.scales.y,
+                        min: 65,
+                        max: 85,
+                        ticks: {
+                            ...chartDefaults.scales.y.ticks,
+                            callback: (v) => v + '%'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

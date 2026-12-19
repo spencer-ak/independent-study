@@ -1,0 +1,245 @@
+{
+  "source": "Original deterministic teaching construction; no measured or experimental data",
+  "scope": "Exactly four supplied labeled images out of 16 possible binary 2-by-2 grids; no held-out-generalization claim",
+  "pixel_encoding": {
+    "1": "black ink",
+    "0": "white empty pixel",
+    "flattening": "[[x1,x2],[x3,x4]] -> (x1,x2,x3,x4)"
+  },
+  "dataset": [
+    {
+      "name": "top horizontal",
+      "x": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "y": 1,
+      "r": "1",
+      "q": "0",
+      "h": [
+        "1",
+        "0"
+      ],
+      "initial_score": "1/2",
+      "full_capacity_score": "1"
+    },
+    {
+      "name": "bottom horizontal",
+      "x": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "y": 1,
+      "r": "-1",
+      "q": "0",
+      "h": [
+        "0",
+        "1"
+      ],
+      "initial_score": "1/2",
+      "full_capacity_score": "1"
+    },
+    {
+      "name": "left vertical",
+      "x": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "y": 0,
+      "r": "0",
+      "q": "1",
+      "h": [
+        "0",
+        "0"
+      ],
+      "initial_score": "0",
+      "full_capacity_score": "0"
+    },
+    {
+      "name": "right vertical",
+      "x": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "y": 0,
+      "r": "0",
+      "q": "-1",
+      "h": [
+        "0",
+        "0"
+      ],
+      "initial_score": "0",
+      "full_capacity_score": "0"
+    }
+  ],
+  "feature_map": {
+    "r": "(x1+x2-x3-x4)/2",
+    "q": "(x1+x3-x2-x4)/2",
+    "h1": "ReLU(r)",
+    "h2": "ReLU(-r)",
+    "full_capacity_score": "h1+h2=abs(r)",
+    "restricted_rule": "For the four supplied images, score > 1/2 is horizontal; otherwise vertical",
+    "projection_caution": "(r,q) displays a two-coordinate projection of four-pixel inputs, not every property of all 16 grids"
+  },
+  "network": {
+    "architecture": [
+      4,
+      2,
+      1
+    ],
+    "parameter_count": 13,
+    "parameter_breakdown": {
+      "input_weights": 8,
+      "hidden_biases": 2,
+      "output_weights": 2,
+      "output_biases": 1
+    },
+    "initial_parameters": {
+      "w11": "1/2",
+      "w12": "1/2",
+      "w13": "-1/2",
+      "w14": "-1/2",
+      "w21": "-1/2",
+      "w22": "-1/2",
+      "w23": "1/2",
+      "w24": "1/2",
+      "b1": "0",
+      "b2": "0",
+      "v1": "1/2",
+      "v2": "1/2",
+      "c": "0"
+    },
+    "hidden_activation": "ReLU, derivative convention at zero = 0",
+    "output_activation": "identity",
+    "score_is_probability": false
+  },
+  "worked_top_horizontal": {
+    "x": [
+      1,
+      1,
+      0,
+      0
+    ],
+    "y": 1,
+    "learning_rate": "1/4",
+    "initial": {
+      "z": [
+        "1",
+        "-1"
+      ],
+      "h": [
+        "1",
+        "0"
+      ],
+      "score": "1/2",
+      "loss": "1/8"
+    },
+    "gradient": {
+      "w11": "-1/4",
+      "w12": "-1/4",
+      "w13": "0",
+      "w14": "0",
+      "w21": "0",
+      "w22": "0",
+      "w23": "0",
+      "w24": "0",
+      "b1": "-1/4",
+      "b2": "0",
+      "v1": "-1/2",
+      "v2": "0",
+      "c": "-1/2"
+    },
+    "updated_parameters": {
+      "w11": "9/16",
+      "w12": "9/16",
+      "w13": "-1/2",
+      "w14": "-1/2",
+      "w21": "-1/2",
+      "w22": "-1/2",
+      "w23": "1/2",
+      "w24": "1/2",
+      "b1": "1/16",
+      "b2": "0",
+      "v1": "5/8",
+      "v2": "1/2",
+      "c": "1/8"
+    },
+    "updated_results_in_dataset_order": [
+      {
+        "score": "111/128",
+        "loss": "289/32768"
+      },
+      {
+        "score": "5/8",
+        "loss": "9/128"
+      },
+      {
+        "score": "13/64",
+        "loss": "169/8192"
+      },
+      {
+        "score": "13/64",
+        "loss": "169/8192"
+      }
+    ],
+    "mean_initial_loss": "1/16",
+    "mean_updated_loss": "3945/131072"
+  },
+  "figures": {
+    "image-dataset": {
+      "dimensions_px": [
+        1000,
+        820
+      ],
+      "variants": [
+        "light.svg",
+        "dark.svg",
+        "light.png",
+        "dark.png"
+      ]
+    },
+    "image-network": {
+      "dimensions_px": [
+        1100,
+        700
+      ],
+      "variants": [
+        "light.svg",
+        "dark.svg",
+        "light.png",
+        "dark.png"
+      ]
+    },
+    "image-features": {
+      "dimensions_px": [
+        900,
+        1200
+      ],
+      "variants": [
+        "light.svg",
+        "dark.svg",
+        "light.png",
+        "dark.png"
+      ]
+    }
+  },
+  "visual_encoding": {
+    "horizontal": "filled square plus direct label",
+    "vertical": "open diamond plus direct label",
+    "coincident_hidden_verticals": "one open diamond with both names",
+    "jitter": false,
+    "pixel_colors_change_with_theme": false
+  },
+  "uncertainty": "Not applicable: deterministic functions and exact binary inputs",
+  "versions": {
+    "matplotlib": "3.11.2"
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "model_id": "Qwen/Qwen2.5-0.5B",
+  "dtype": "float32",
+  "group_size": 64,
+  "max_new_tokens": 48,
+  "decoding": "greedy (do_sample=False)",
+  "method": "Prefill prompt[:-1] in FP32 -> fake-quantize prefix KV cache across all 24 layers -> run final prompt token and 48 greedy decode steps against quantized prefix cache",
+  "elapsed_sec": 62.85,
+  "demos": {
+    "coqa_harbor": {
+      "prompt_tokens": 449,
+      "prefix_cache_tokens": 448,
+      "runs": {
+        "2": {
+          "baseline": {
+            "generated_text": " Clara carried a canvas satchel containing her grandfather's brass compass, two folded nautical charts, and a leather notebook filled with tide tables he had copied by hand forty winters earlier. She was delivering the water samples and temperature loggers before",
+            "generated_tokens": 48,
+            "exact_prefix_match_tokens": 48,
+            "position_agreement_vs_fp32": 1.0
+          },
+          "k_ch_v_tok": {
+            "generated_text": " The harbor of the pier was delivering the water samples and the water samples were being delivered to the mainland laboratory. The harbor master was carrying a satchel containing her grandfather's compass, nautical charts, and a leather notebook filled with tide",
+            "generated_tokens": 48,
+            "exact_prefix_match_tokens": 0,
+            "position_agreement_vs_fp32": 0.0
+          },
+          "k_ch_v_ch": {
+            "generated_text": " The harbor master's name was Henrik. Clara was delivering the water samples to the harbor. She was already delivering the water samples to the harbor. The harbor was the harbor where the harbor was still. The harbor was the harbor where the harbor",
+            "generated_tokens": 48,
+            "exact_prefix_match_tokens": 0,
+            "position_agreement_vs_fp32": 0.0
+          },
+          "k_tok_v_tok": {
+            "generated_text": " at her, the two, and the one is the straining the boat, and the one is the two is the str. The passage, the harbor satch the water samples and tide tables.\nAnswer: The passage, the water samples",
+            "generated_tokens": 48,
+            "exact_prefix_match_tokens": 0,
+            "position_agreement_vs_fp32": 0.0
+          },
+          "k_tok_v_ch": {
+            "generated_text": "ascus, and the harbor boat, and the harbor boat, waschaused in their water, the harbor master, and the harbor out of the tide from the nautical notebook. The harbor out of the water sample from the lighthouse,",
+            "generated_tokens": 48,
+            "exact_prefix_match_tokens": 0,
+            "position_agreement_vs_fp32": 0.0417
+          }
+        },
+        "4": {
+          "baseline": {
+            "generated_text": " Clara carried a canvas satchel containing her grandfather's brass compass, two folded nautical charts, and a leather notebook filled with tide tables he had copied by hand forty winters earlier. She was delivering the water samples and temperature loggers before",
+            "generated_tokens": 48,
+            "exact_prefix_match_tokens": 48,
+            "position_agreement_vs_fp32": 1.0
+          },
+          "k_ch_v_tok": {
+            "generated_text": " The three items Clara carried in her canvas satchel were her grandfather's brass compass, two folded nautical charts, and a leather notebook filled with tide tables he had copied by hand forty winters earlier. She was delivering the water samples and",
+            "generated_tokens": 48,
+            "exact_prefix_match_tokens": 0,
+            "position_agreement_vs_fp32": 0.0
+          },
+          "k_ch_v_ch": {
+            "generated_text": " The three items Clara carried in her canvas satchel were her grandfather's brass compass, two folded nautical charts, and a leather notebook filled with tide tables he had copied by hand forty winters earlier. She was delivering the water samples and",
+            "generated_tokens": 48,
+            "exact_prefix_match_tokens": 0,
+            "position_agreement_vs_fp32": 0.0
+          },
+          "k_tok_v_tok": {
+            "generated_text": " The three items Clara carried in her canvas satchel were her grandfather's brass compass, two folded nautical charts, and a leather notebook filled with tide tables he had copied by hand forty winters earlier. She was delivering the water samples and",
+            "generated_tokens": 48,
+            "exact_prefix_match_tokens": 0,
+            "position_agreement_vs_fp32": 0.0
+          },
+          "k_tok_v_ch": {
+            "generated_text": " 1.",
+            "generated_tokens": 4,
+            "exact_prefix_match_tokens": 0,
+            "position_agreement_vs_fp32": 0.0
+          }
+        }
+      }
+    },
+    "coqa_astronomy": {
+      "prompt_tokens": 421,
+      "prefix_cache_tokens": 420,
+      "runs": {
+        "2": {
+          "baseline": {
+            "generated_text": " Principia Mathematica, which unified terrestrial mechanics and celestial motion under the inverse-square law of universal gravitation.",
+            "generated_tokens": 23,
+            "exact_prefix_match_tokens": 23,
+            "position_agreement_vs_fp32": 1.0
+          },
+          "k_ch_v_tok": {
+            "generated_text": " Tycho Brahe's Principia Mathematica was published in 1610. Isaac Newton's Principia Mathematica was published in 1687.",
+            "generated_tokens": 35,
+            "exact_prefix_match_tokens": 0,
+            "position_agreement_vs_fp32": 0.0
+          },
+          "k_ch_v_ch": {
+            "generated_text": " Sidereus Nuncius.\n\nQuestion: What did Isaac Newton's Principia Mathematica contain?\nAnswer: Isaac Newton's Principia Mathematica in 1687.\n\nQuestion: What did Isaac Newton's Principia Mathematica contain",
+            "generated_tokens": 48,
+            "exact_prefix_match_tokens": 0,
+            "position_agreement_vs_fp32": 0.0
+          },
+          "k_tok_v_tok": {
+            "generated_text": " The use the telescope's laws, the precise laws of the circularity of the law of the 161 in 161, the astronomer of 161, and the 1616161",
+            "generated_tokens": 48,
+            "exact_prefix_match_tokens": 0,
+            "position_agreement_vs_fp32": 0.087
+          },
+          "k_tok_v_ch": {
+            "generated_text": " 1610 ? in the 16161 ?",
+            "generated_tokens": 16,
+            "exact_prefix_match_tokens": 0,
+            "position_agreement_vs_fp32": 0.0
+          }
+        },
+        "4": {
+          "baseline": {
+            "generated_text": " Principia Mathematica, which unified terrestrial mechanics and celestial motion under the inverse-square law of universal gravitation.",
+            "generated_tokens": 23,
+            "exact_prefix_match_tokens": 23,
+            "position_agreement_vs_fp32": 1.0
+          },
+          "k_ch_v_tok": {
+            "generated_text": " Principia Mathematica, which unified terrestrial mechanics and celestial motion under the inverse-square law of universal gravitation.",
+            "generated_tokens": 23,
+            "exact_prefix_match_tokens": 23,
+            "position_agreement_vs_fp32": 1.0
+          },
+          "k_ch_v_ch": {
+            "generated_text": " Principia Mathematica, and the Principia of Newton.\n\nQuestion: What was the significance of the discovery of the four satellites orbiting Jupiter in the context of planetary observations?\nAnswer: It challenged the traditional Aristotelian distinction between terrestrial and",
+            "generated_tokens": 48,
+            "exact_prefix_match_tokens": 5,
+            "position_agreement_vs_fp32": 0.2174
+          },
+          "k_tok_v_tok": {
+            "generated_text": " Principia Mathematica in 1687, which unified terrestrial mechanics and celestial motion under the inverse-square law of universal gravitation.",
+            "generated_tokens": 29,
+            "exact_prefix_match_tokens": 4,
+            "position_agreement_vs_fp32": 0.1739
+          },
+          "k_tok_v_ch": {
+            "generated_text": " Principia Mathematica in 168, which unified terrestrial mechanics and celestial motion under the inverse-square law of universal gravitation. The resulting framework turned astronomy from a primarily descriptive catalog of angular positions into a predictive dynamical science able to",
+            "generated_tokens": 48,
+            "exact_prefix_match_tokens": 4,
+            "position_agreement_vs_fp32": 0.1739
+          }
+        }
+      }
+    }
+  }
+}

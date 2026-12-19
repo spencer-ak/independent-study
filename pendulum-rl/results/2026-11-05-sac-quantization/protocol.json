@@ -1,0 +1,150 @@
+{
+  "environment": "Pendulum-v1",
+  "algorithm": "SAC",
+  "training_seeds": [
+    42,
+    101,
+    202
+  ],
+  "conditions": [
+    "fp32",
+    "qat8",
+    "qat4"
+  ],
+  "steps_per_from_scratch_run": 20000,
+  "checkpoints": [
+    0,
+    5000,
+    10000,
+    15000,
+    20000
+  ],
+  "test_seeds": [
+    43000,
+    43001,
+    43002,
+    43003,
+    43004,
+    43005,
+    43006,
+    43007,
+    43008,
+    43009,
+    43010,
+    43011,
+    43012,
+    43013,
+    43014,
+    43015,
+    43016,
+    43017,
+    43018,
+    43019,
+    43020,
+    43021,
+    43022,
+    43023,
+    43024,
+    43025,
+    43026,
+    43027,
+    43028,
+    43029,
+    43030,
+    43031,
+    43032,
+    43033,
+    43034,
+    43035,
+    43036,
+    43037,
+    43038,
+    43039,
+    43040,
+    43041,
+    43042,
+    43043,
+    43044,
+    43045,
+    43046,
+    43047,
+    43048,
+    43049
+  ],
+  "learning_curve_seeds": [
+    42000,
+    42001,
+    42002,
+    42003,
+    42004,
+    42005,
+    42006,
+    42007,
+    42008,
+    42009
+  ],
+  "example_seeds": [
+    43000,
+    43001,
+    43002
+  ],
+  "common_hyperparameters": {
+    "learning_rate": 0.001,
+    "buffer_size": 20000,
+    "learning_starts": 100,
+    "batch_size": 256,
+    "tau": 0.005,
+    "gamma": 0.99,
+    "train_freq": 1,
+    "gradient_steps": 1,
+    "ent_coef": "auto",
+    "target_update_interval": 1,
+    "policy_kwargs": {
+      "net_arch": [
+        256,
+        256
+      ]
+    },
+    "device": "cpu"
+  },
+  "main_comparison": "Same FP32 master initialization within seed; actor-only weight QAT. Critics, biases, activations, optimizer states are FP32.",
+  "qat": "Symmetric per-output-row INT8 [-127,127] / INT4 [-7,7], detached absmax scales, straight-through gradient.",
+  "qlora_pilot": {
+    "parent": "fp32-seed42/checkpoint-5000.zip",
+    "parent_steps": 5000,
+    "additional_steps": 15000,
+    "continuation_seed": 404,
+    "conditions": [
+      "pilot_fp32",
+      "pilot_nf4_lora"
+    ],
+    "rank": 8,
+    "alpha": 16,
+    "targets": "All four actor Linear layers; critic remains fully trainable FP32",
+    "nf4": "16-level NF4, block size 64, FP32 scales, frozen biases and base weights",
+    "matching": "Same parent policy, critics, entropy coefficient and replay buffer. Fresh actor, critic and entropy optimizers in both arms.",
+    "limits": "One pilot seed. CPU reference NF4+LoRA; no double quantization, paged optimizer, or native low-bit kernels. Not a full LLM QLoRA benchmark."
+  },
+  "selection": "Final checkpoints only; no early stopping, seed selection, or evaluation-driven hyperparameter tuning",
+  "primary_statistic": "Mean of per-training-seed means on 50 fixed evaluation starts; report all three seeds",
+  "upright_diagnostic": "Fraction of pre-action states within 15 degrees of upright and |angular velocity| <= 1 rad/s; not an environment success flag",
+  "storage": "Packed actor exports only, including biases, scales, metadata and adapters. Excludes critics/optimizer/replay; inference unpacks to FP32.",
+  "source_sha256": {
+    "quant_policy.py": "a835f29af67a22fdbc12981e5f4d4abf38e9b54992593c223bcd96a95f029d38",
+    "run_experiment.py": "238a6d3797b90fea239f546b43cd5f161b7dfda96497565b76eca996d4ad9f36",
+    "test_quant_policy.py": "8efdf928397c76ee343db5f00c2636c4af7e62dda5f2963054cb4769bb149caa"
+  },
+  "versions": {
+    "python": "3.11.15",
+    "torch": "2.14.1",
+    "gymnasium": "1.4.0",
+    "stable_baselines3": "2.9.2",
+    "numpy": "1.26.4"
+  },
+  "sources": [
+    "https://raw.githubusercontent.com/DLR-RM/rl-baselines3-zoo/master/hyperparams/sac.yml",
+    "https://gymnasium.farama.org/environments/classic_control/pendulum/",
+    "https://arxiv.org/abs/2305.14314",
+    "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/main/bitsandbytes/functional.py"
+  ]
+}

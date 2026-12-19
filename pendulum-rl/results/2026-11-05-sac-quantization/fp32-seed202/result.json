@@ -1,0 +1,41 @@
+{
+  "label": "fp32-seed202",
+  "mode": "fp32",
+  "seed": 202,
+  "parent_actor_sha256": "2f78446814e7c942dac6d1b78dd6491cf15286de6fc020e26db53ef4399a4f77",
+  "inherited_critic_sha256": null,
+  "inherited_replay_position": null,
+  "start_training_steps": 0,
+  "additional_training_steps": 20000,
+  "total_lineage_training_steps": 20000,
+  "gradient_updates": 19900,
+  "actor_optimizer_steps": [
+    19900
+  ],
+  "trainable_actor_parameters": 67330,
+  "changed_actor_parameter_elements": {
+    "latent_pi.0.weight": 759,
+    "latent_pi.0.bias": 253,
+    "latent_pi.2.weight": 60687,
+    "latent_pi.2.bias": 254,
+    "mu.weight": 254,
+    "mu.bias": 1,
+    "log_std.weight": 254,
+    "log_std.bias": 1
+  },
+  "initial_actor_buffer_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "final_actor_buffer_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "before_mean_return": -1268.0702887148027,
+  "after_mean_return": -142.28780877074462,
+  "before_upright_fraction": 0.0055000000000000005,
+  "after_upright_fraction": 0.8382999999999999,
+  "packed_actor_bytes": 271728,
+  "export_probe_count": 600,
+  "max_export_action_difference": 0.0,
+  "wall_seconds": 299.2597115410026,
+  "source_sha256": {
+    "quant_policy.py": "a835f29af67a22fdbc12981e5f4d4abf38e9b54992593c223bcd96a95f029d38",
+    "run_experiment.py": "238a6d3797b90fea239f546b43cd5f161b7dfda96497565b76eca996d4ad9f36",
+    "test_quant_policy.py": "8efdf928397c76ee343db5f00c2636c4af7e62dda5f2963054cb4769bb149caa"
+  }
+}

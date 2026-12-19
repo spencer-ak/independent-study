@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+  <title id="title">Independent Study</title>
+  <desc id="desc">A two-by-two pixel grid with a black horizontal line in the top row.</desc>
+  <rect x="1" y="1" width="158" height="158" rx="24" fill="white" stroke="#777" stroke-width="2"/>
+  <g stroke="#222" stroke-width="2">
+    <rect x="31" y="31" width="46" height="46" fill="#222"/>
+    <rect x="83" y="31" width="46" height="46" fill="#222"/>
+    <rect x="31" y="83" width="46" height="46" fill="white"/>
+    <rect x="83" y="83" width="46" height="46" fill="white"/>
+  </g>
+</svg>

@@ -1,0 +1,54 @@
+HAND NETWORK ANSWER KEY
+Prepared 2026-10-07. Read HAND_NN_EXERCISE.txt for the exercise first.
+Verified using exact rational arithmetic; decimals below are rounded for display.
+
+REFERENCE RESULTS
+A: x=(1,0)
+   h=(0.63,0.22)
+   z=(0.45990,-0.11810)
+   prediction=0; margin=0.57800
+
+B: x=(0,1)
+   h=(0,0.67)
+   z=(-0.19440,0.48580)
+   prediction=1; margin=0.68020
+
+C: x=(1,0.6)
+   h=(0.504,0.592)
+   z=(0.23880,0.21136)
+   prediction=0; margin=0.02744
+
+3-BIT WEIGHTS
+W1q = [ 5/7  -1/7 ]
+      [ 1/7   5/7 ]
+
+W2q = [ 5/7  -3/7 ]
+      [-3/7   5/7 ]
+
+3-BIT OUTPUTS
+A: z=(0.37612245,-0.13551020); prediction=0; max score error=0.08377755
+B: z=(-0.30755102,0.53591837); prediction=1; max score error=0.11315102
+C: z=(0.13122449,0.20734694); prediction=1; max score error=0.10757551
+
+A and B preserve their predicted classes. C changes from class 0 to class 1.
+The reference margins for A and B exceed twice their respective maximum score errors. This certifies those decisions remain unchanged for these measured perturbations. C does not satisfy the sufficient condition, and it happens to flip.
+
+Why margin > 2*epsilon is sufficient:
+If class 0 initially wins, its score can decrease by at most epsilon while class 1's can increase by at most epsilon. The new score difference is therefore at least (z0-z1)-2*epsilon. A strictly positive lower bound preserves class 0. The same argument applies when class 1 wins.
+
+OPTIONAL CROSS-CHECKS
+Input | bits | output scores                 | class | max score error
+A     | 2    | (0.79222222, 0.07333333)      | 0     | 0.33232222
+A     | 4    | (0.48555556,-0.12222222)      | 0     | 0.02565556
+B     | 2    | (-0.10777778,0.37333333)      | 1     | 0.11246667
+B     | 4    | (-0.19666667,0.46666667)      | 1     | 0.01913333
+C     | 2    | (0.52555556,0.34000000)       | 0     | 0.28675556
+C     | 4    | (0.26155556,0.19777778)       | 0     | 0.02275556
+
+Interpretation:
+- C agrees at 2 bits, flips at 3, and agrees at 4. The grid changes with bit width and error directions can cancel or reinforce; per-input decision agreement need not improve monotonically.
+- B has slightly more output error at 3 bits than at 2, despite the smaller worst-case scalar rounding bound. A shrinking bound is not a promise that every realized error shrinks.
+- C at 4 bits fails the sufficient margin test but does not flip. A failed sufficient test does not prove instability.
+- These are agreement measurements for a constructed network, not task accuracy: we have no ground-truth labels.
+- Ordinary floating-point calculations with rounded weights do not demonstrate an actual compressed implementation or a hardware speedup.
+- The example motivates decision stability. It provides no evidence that a language model is safe or unsafe.

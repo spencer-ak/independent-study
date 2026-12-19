@@ -1,0 +1,127 @@
+{
+  "status": "passed",
+  "rl_ran": true,
+  "conditions": 11,
+  "total_new_training_steps": 210000,
+  "replayed_examples": 66,
+  "reward_checked_at_every_replayed_transition": true,
+  "final_packed_evaluation_episodes": 550,
+  "initial_and_final_native_evaluation_episodes": 1100,
+  "source_hashes_verified": {
+    "quant_policy.py": "a835f29af67a22fdbc12981e5f4d4abf38e9b54992593c223bcd96a95f029d38",
+    "run_experiment.py": "238a6d3797b90fea239f546b43cd5f161b7dfda96497565b76eca996d4ad9f36",
+    "test_quant_policy.py": "8efdf928397c76ee343db5f00c2636c4af7e62dda5f2963054cb4769bb149caa"
+  },
+  "conditions_verified": [
+    {
+      "label": "fp32-seed101",
+      "training_steps_verified": 20000,
+      "gradient_updates_verified": 19900,
+      "replayed_examples": 6,
+      "packed_mean_return": -136.89971284659666,
+      "native_mean_return": -136.89971284659666,
+      "max_packed_episode_return_difference": 0.0,
+      "max_export_action_difference": 0.0
+    },
+    {
+      "label": "fp32-seed202",
+      "training_steps_verified": 20000,
+      "gradient_updates_verified": 19900,
+      "replayed_examples": 6,
+      "packed_mean_return": -142.28780877074462,
+      "native_mean_return": -142.28780877074462,
+      "max_packed_episode_return_difference": 0.0,
+      "max_export_action_difference": 0.0
+    },
+    {
+      "label": "fp32-seed42",
+      "training_steps_verified": 20000,
+      "gradient_updates_verified": 19900,
+      "replayed_examples": 6,
+      "packed_mean_return": -135.9190965432776,
+      "native_mean_return": -135.9190965432776,
+      "max_packed_episode_return_difference": 0.0,
+      "max_export_action_difference": 0.0
+    },
+    {
+      "label": "pilot_fp32",
+      "training_steps_verified": 15000,
+      "gradient_updates_verified": 15000,
+      "replayed_examples": 6,
+      "packed_mean_return": -135.60921556487153,
+      "native_mean_return": -135.60921556487153,
+      "max_packed_episode_return_difference": 0.0,
+      "max_export_action_difference": 0.0
+    },
+    {
+      "label": "pilot_nf4_lora",
+      "training_steps_verified": 15000,
+      "gradient_updates_verified": 15000,
+      "replayed_examples": 6,
+      "packed_mean_return": -134.4992700315296,
+      "native_mean_return": -134.4992700315296,
+      "max_packed_episode_return_difference": 0.0,
+      "max_export_action_difference": 0.0
+    },
+    {
+      "label": "qat4-seed101",
+      "training_steps_verified": 20000,
+      "gradient_updates_verified": 19900,
+      "replayed_examples": 6,
+      "packed_mean_return": -137.32184551815126,
+      "native_mean_return": -137.32184551815126,
+      "max_packed_episode_return_difference": 0.0,
+      "max_export_action_difference": 0.0
+    },
+    {
+      "label": "qat4-seed202",
+      "training_steps_verified": 20000,
+      "gradient_updates_verified": 19900,
+      "replayed_examples": 6,
+      "packed_mean_return": -136.09075285710128,
+      "native_mean_return": -136.09075285710128,
+      "max_packed_episode_return_difference": 0.0,
+      "max_export_action_difference": 0.0
+    },
+    {
+      "label": "qat4-seed42",
+      "training_steps_verified": 20000,
+      "gradient_updates_verified": 19900,
+      "replayed_examples": 6,
+      "packed_mean_return": -136.0712080638061,
+      "native_mean_return": -136.0712080638061,
+      "max_packed_episode_return_difference": 0.0,
+      "max_export_action_difference": 0.0
+    },
+    {
+      "label": "qat8-seed101",
+      "training_steps_verified": 20000,
+      "gradient_updates_verified": 19900,
+      "replayed_examples": 6,
+      "packed_mean_return": -137.75755556638427,
+      "native_mean_return": -137.75755556638427,
+      "max_packed_episode_return_difference": 0.0,
+      "max_export_action_difference": 0.0
+    },
+    {
+      "label": "qat8-seed202",
+      "training_steps_verified": 20000,
+      "gradient_updates_verified": 19900,
+      "replayed_examples": 6,
+      "packed_mean_return": -137.6375324362131,
+      "native_mean_return": -137.6375324362131,
+      "max_packed_episode_return_difference": 0.0,
+      "max_export_action_difference": 0.0
+    },
+    {
+      "label": "qat8-seed42",
+      "training_steps_verified": 20000,
+      "gradient_updates_verified": 19900,
+      "replayed_examples": 6,
+      "packed_mean_return": -136.97999545368387,
+      "native_mean_return": -136.97999545368387,
+      "max_packed_episode_return_difference": 0.0,
+      "max_export_action_difference": 0.0
+    }
+  ]
+}

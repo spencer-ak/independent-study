@@ -1,0 +1,87 @@
+{
+  "verified": true,
+  "precision_conditions": 12,
+  "evaluation_episodes_checked": 3000,
+  "paired_starting_seeds": 250,
+  "packed_example_trajectories_replayed": 36,
+  "actual_integer_matrix_storage_verified": true,
+  "fp32_activations_biases_and_dequantized_compute": true,
+  "source_hashes_match_frozen_protocol": true,
+  "parent_checkpoint_unchanged": true,
+  "extra_rl_steps": 225000,
+  "continuation_checkpoints": [
+    {
+      "condition": "continue-32bit-seed-101",
+      "optimizer_steps": 2500,
+      "extra_steps": 25000,
+      "changed_actor_matrix_weights": 4480,
+      "quantized_forward_layers": 0,
+      "completed_episode_steps": 24486
+    },
+    {
+      "condition": "continue-8bit-seed-101",
+      "optimizer_steps": 2500,
+      "extra_steps": 25000,
+      "changed_actor_matrix_weights": 4480,
+      "quantized_forward_layers": 6,
+      "completed_episode_steps": 24135
+    },
+    {
+      "condition": "continue-4bit-seed-101",
+      "optimizer_steps": 2500,
+      "extra_steps": 25000,
+      "changed_actor_matrix_weights": 4224,
+      "quantized_forward_layers": 6,
+      "completed_episode_steps": 24488
+    },
+    {
+      "condition": "continue-4bit-seed-202",
+      "optimizer_steps": 2500,
+      "extra_steps": 25000,
+      "changed_actor_matrix_weights": 4224,
+      "quantized_forward_layers": 6,
+      "completed_episode_steps": 24015
+    },
+    {
+      "condition": "continue-8bit-seed-202",
+      "optimizer_steps": 2500,
+      "extra_steps": 25000,
+      "changed_actor_matrix_weights": 4480,
+      "quantized_forward_layers": 6,
+      "completed_episode_steps": 23861
+    },
+    {
+      "condition": "continue-32bit-seed-202",
+      "optimizer_steps": 2500,
+      "extra_steps": 25000,
+      "changed_actor_matrix_weights": 4480,
+      "quantized_forward_layers": 0,
+      "completed_episode_steps": 24069
+    },
+    {
+      "condition": "continue-32bit-seed-303",
+      "optimizer_steps": 2500,
+      "extra_steps": 25000,
+      "changed_actor_matrix_weights": 4480,
+      "quantized_forward_layers": 0,
+      "completed_episode_steps": 23720
+    },
+    {
+      "condition": "continue-8bit-seed-303",
+      "optimizer_steps": 2500,
+      "extra_steps": 25000,
+      "changed_actor_matrix_weights": 4480,
+      "quantized_forward_layers": 6,
+      "completed_episode_steps": 24249
+    },
+    {
+      "condition": "continue-4bit-seed-303",
+      "optimizer_steps": 2500,
+      "extra_steps": 25000,
+      "changed_actor_matrix_weights": 4160,
+      "quantized_forward_layers": 6,
+      "completed_episode_steps": 24607
+    }
+  ],
+  "package_unit_tests_passed": 5
+}

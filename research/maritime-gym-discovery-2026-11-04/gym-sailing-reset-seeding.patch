@@ -1,0 +1,71 @@
+--- a/gym_sailing/envs/sailboat_env.py
++++ b/gym_sailing/envs/sailboat_env.py
+@@ -1,3 +1,4 @@
++import gymnasium as gym
+ import numpy as np
+ 
+ from gym_sailing.envs.boat_env import BoatDiscreteEnv, BoatEnv
+@@ -9,14 +10,15 @@
+         super().__init__(render_mode)
+ 
+     def reset(self, options=None, seed=None):
++        gym.Env.reset(self, seed=seed)
+         self.boat = SailBoat(
+-            x=self.COURSE_SIZE * (0.5 + np.random.uniform(-0.2, 0.2)),
++            x=self.COURSE_SIZE * (0.5 + self.np_random.uniform(-0.2, 0.2)),
+             y=self.COURSE_SIZE * 0.10,
+             heading=self.np_random.random() * np.pi * 2,
+-            heading_dot=np.random.uniform(-0.03, 0.03),
+-            speed=np.random.uniform(-1, 0.5),
++            heading_dot=self.np_random.uniform(-0.03, 0.03),
++            speed=self.np_random.uniform(-1, 0.5),
+         )
+-        return super().reset(options, seed)
++        return super().reset(options=options)
+ 
+ 
+ class SailboatDiscreteEnv(BoatDiscreteEnv):
+@@ -24,11 +26,12 @@
+         super().__init__(render_mode)
+ 
+     def reset(self, options=None, seed=None):
++        gym.Env.reset(self, seed=seed)
+         self.boat = SailBoat(
+-            x=self.COURSE_SIZE * (0.5 + np.random.uniform(-0.2, 0.2)),
++            x=self.COURSE_SIZE * (0.5 + self.np_random.uniform(-0.2, 0.2)),
+             y=self.COURSE_SIZE * 0.10,
+             heading=self.np_random.random() * np.pi * 2,
+-            heading_dot=np.random.uniform(-0.03, 0.03),
+-            speed=np.random.uniform(-1, 0.5),
++            heading_dot=self.np_random.uniform(-0.03, 0.03),
++            speed=self.np_random.uniform(-1, 0.5),
+         )
+-        return super().reset(options, seed)
++        return super().reset(options=options)
+--- a/gym_sailing/envs/motorboat_env.py
++++ b/gym_sailing/envs/motorboat_env.py
+@@ -1,3 +1,4 @@
++import gymnasium as gym
+ import numpy as np
+ from gym_sailing.envs.boat_env import BoatEnv
+ from gym_sailing.physics.motorboat import MotorBoat
+@@ -8,14 +9,15 @@
+         super().__init__(render_mode)
+ 
+     def reset(self, options=None, seed=None):
++        gym.Env.reset(self, seed=seed)
+         self.boat = MotorBoat(
+-            x=self.COURSE_SIZE * (0.5 + np.random.uniform(-0.2, 0.2)),
++            x=self.COURSE_SIZE * (0.5 + self.np_random.uniform(-0.2, 0.2)),
+             y=self.COURSE_SIZE * 0.10,
+             heading=self.np_random.random() * np.pi * 2,
+-            heading_dot=np.random.uniform(-0.03, 0.03),
+-            speed=np.random.uniform(-1, 0.5),
++            heading_dot=self.np_random.uniform(-0.03, 0.03),
++            speed=self.np_random.uniform(-1, 0.5),
+         )
+-        return super().reset(options, seed)
++        return super().reset(options=options)
+ 
+     def _render_frame(self):
+         return self.renderer._render_frame(

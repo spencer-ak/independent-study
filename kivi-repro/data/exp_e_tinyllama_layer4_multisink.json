@@ -1,0 +1,209 @@
+{
+  "model_id": "TinyLlama/TinyLlama_v1.1",
+  "layer": 4,
+  "bits": 2,
+  "group_size": 64,
+  "ratio_norm_H_over_V": 0.08279991894960403,
+  "ratio_norm_AdV_over_dV_per_token": 0.06827011704444885,
+  "ratio_norm_AdV_over_dV_per_channel": 0.8291332721710205,
+  "E_V_per_token": 0.4722021520137787,
+  "E_V_per_channel": 0.4266926646232605,
+  "E_H_per_token": 0.3893396854400635,
+  "E_H_per_channel": 4.272770881652832,
+  "E_H_per_token_protect_0_1_43": 0.2990929186344147,
+  "E_H_per_channel_protect_0_1_43": 0.25560641288757324,
+  "mean_dv_tok0_per_token": 1.8971947213231033e-07,
+  "mean_dv_tok0_per_channel": 0.488254189491272,
+  "mean_dv_tok43_per_token": 0.023886054754257202,
+  "mean_dv_tok43_per_channel": 0.4877197742462158,
+  "heads": [
+    {
+      "kv_head": 0,
+      "median_v_norm": 1.3380272388458252,
+      "top5_attended_tokens": [
+        {
+          "token_idx": 43,
+          "token_str": ".",
+          "mean_attn_weight": 0.5807241797447205,
+          "v_norm": 0.06399188935756683,
+          "dv_norm_per_token_2bit_g64": 0.06303919851779938,
+          "dv_norm_per_channel_2bit_g64": 0.4988774359226227
+        },
+        {
+          "token_idx": 1,
+          "token_str": "In",
+          "mean_attn_weight": 0.15135197341442108,
+          "v_norm": 0.1416277140378952,
+          "dv_norm_per_token_2bit_g64": 0.07126589864492416,
+          "dv_norm_per_channel_2bit_g64": 0.4896783232688904
+        },
+        {
+          "token_idx": 0,
+          "token_str": "<s>",
+          "mean_attn_weight": 0.1133202463388443,
+          "v_norm": 4.6672153075633105e-07,
+          "dv_norm_per_token_2bit_g64": 1.8815838132013596e-07,
+          "dv_norm_per_channel_2bit_g64": 0.502414882183075
+        },
+        {
+          "token_idx": 3,
+          "token_str": "linear",
+          "mean_attn_weight": 0.005312993656843901,
+          "v_norm": 0.7572405338287354,
+          "dv_norm_per_token_2bit_g64": 0.31160905957221985,
+          "dv_norm_per_channel_2bit_g64": 0.5151251554489136
+        },
+        {
+          "token_idx": 21,
+          "token_str": "the",
+          "mean_attn_weight": 0.004611402750015259,
+          "v_norm": 0.8906008005142212,
+          "dv_norm_per_token_2bit_g64": 0.4568772614002228,
+          "dv_norm_per_channel_2bit_g64": 0.47318917512893677
+        }
+      ],
+      "top3_combined_attn_mass": 0.8453963994979858
+    },
+    {
+      "kv_head": 1,
+      "median_v_norm": 1.2856241464614868,
+      "top5_attended_tokens": [
+        {
+          "token_idx": 43,
+          "token_str": ".",
+          "mean_attn_weight": 0.644808828830719,
+          "v_norm": 0.024587636813521385,
+          "dv_norm_per_token_2bit_g64": 0.01743352971971035,
+          "dv_norm_per_channel_2bit_g64": 0.5959075689315796
+        },
+        {
+          "token_idx": 0,
+          "token_str": "<s>",
+          "mean_attn_weight": 0.23149368166923523,
+          "v_norm": 3.302745881228475e-07,
+          "dv_norm_per_token_2bit_g64": 1.5366065042599075e-07,
+          "dv_norm_per_channel_2bit_g64": 0.5940365791320801
+        },
+        {
+          "token_idx": 1,
+          "token_str": "In",
+          "mean_attn_weight": 0.0841505229473114,
+          "v_norm": 0.19345952570438385,
+          "dv_norm_per_token_2bit_g64": 0.09447447955608368,
+          "dv_norm_per_channel_2bit_g64": 0.5820936560630798
+        },
+        {
+          "token_idx": 3,
+          "token_str": "linear",
+          "mean_attn_weight": 0.0008397414931096137,
+          "v_norm": 0.7048830389976501,
+          "dv_norm_per_token_2bit_g64": 0.3154565095901489,
+          "dv_norm_per_channel_2bit_g64": 0.6287109851837158
+        },
+        {
+          "token_idx": 85,
+          "token_str": "-",
+          "mean_attn_weight": 0.0005786080728285015,
+          "v_norm": 2.087212562561035,
+          "dv_norm_per_token_2bit_g64": 0.8700776100158691,
+          "dv_norm_per_channel_2bit_g64": 0.6478294134140015
+        }
+      ],
+      "top3_combined_attn_mass": 0.9604530334472656
+    },
+    {
+      "kv_head": 2,
+      "median_v_norm": 1.0496325492858887,
+      "top5_attended_tokens": [
+        {
+          "token_idx": 43,
+          "token_str": ".",
+          "mean_attn_weight": 0.6480527520179749,
+          "v_norm": 0.017628194764256477,
+          "dv_norm_per_token_2bit_g64": 0.010905250906944275,
+          "dv_norm_per_channel_2bit_g64": 0.42238688468933105
+        },
+        {
+          "token_idx": 1,
+          "token_str": "In",
+          "mean_attn_weight": 0.14879588782787323,
+          "v_norm": 0.14629395306110382,
+          "dv_norm_per_token_2bit_g64": 0.060540445148944855,
+          "dv_norm_per_channel_2bit_g64": 0.4119456112384796
+        },
+        {
+          "token_idx": 0,
+          "token_str": "<s>",
+          "mean_attn_weight": 0.11899051815271378,
+          "v_norm": 5.054493499301316e-07,
+          "dv_norm_per_token_2bit_g64": 3.1018296908769116e-07,
+          "dv_norm_per_channel_2bit_g64": 0.421686589717865
+        },
+        {
+          "token_idx": 3,
+          "token_str": "linear",
+          "mean_attn_weight": 0.0050660390406847,
+          "v_norm": 0.7728882431983948,
+          "dv_norm_per_token_2bit_g64": 0.39133962988853455,
+          "dv_norm_per_channel_2bit_g64": 0.42280834913253784
+        },
+        {
+          "token_idx": 21,
+          "token_str": "the",
+          "mean_attn_weight": 0.002086521126329899,
+          "v_norm": 0.7351702451705933,
+          "dv_norm_per_token_2bit_g64": 0.3406285345554352,
+          "dv_norm_per_channel_2bit_g64": 0.49573031067848206
+        }
+      ],
+      "top3_combined_attn_mass": 0.9158391952514648
+    },
+    {
+      "kv_head": 3,
+      "median_v_norm": 1.0213121175765991,
+      "top5_attended_tokens": [
+        {
+          "token_idx": 43,
+          "token_str": ".",
+          "mean_attn_weight": 0.6782071590423584,
+          "v_norm": 0.009991907514631748,
+          "dv_norm_per_token_2bit_g64": 0.0041662417352199554,
+          "dv_norm_per_channel_2bit_g64": 0.43370723724365234
+        },
+        {
+          "token_idx": 0,
+          "token_str": "<s>",
+          "mean_attn_weight": 0.18307127058506012,
+          "v_norm": 2.3019966022275185e-07,
+          "dv_norm_per_token_2bit_g64": 1.0687591611713287e-07,
+          "dv_norm_per_channel_2bit_g64": 0.4348785877227783
+        },
+        {
+          "token_idx": 1,
+          "token_str": "In",
+          "mean_attn_weight": 0.08565294742584229,
+          "v_norm": 0.14275342226028442,
+          "dv_norm_per_token_2bit_g64": 0.07729852199554443,
+          "dv_norm_per_channel_2bit_g64": 0.410955548286438
+        },
+        {
+          "token_idx": 16,
+          "token_str": "into",
+          "mean_attn_weight": 0.0012130574323236942,
+          "v_norm": 1.150206208229065,
+          "dv_norm_per_token_2bit_g64": 0.5735155344009399,
+          "dv_norm_per_channel_2bit_g64": 0.4382319152355194
+        },
+        {
+          "token_idx": 163,
+          "token_str": "compare",
+          "mean_attn_weight": 0.0010509564308449626,
+          "v_norm": 1.7178488969802856,
+          "dv_norm_per_token_2bit_g64": 0.7315707206726074,
+          "dv_norm_per_channel_2bit_g64": 0.45507243275642395
+        }
+      ],
+      "top3_combined_attn_mass": 0.9469313621520996
+    }
+  ]
+}

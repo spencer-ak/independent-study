@@ -1,0 +1,38 @@
+{
+  "rl_ran": true,
+  "actual_training_steps": 25000,
+  "training_seed": 42,
+  "evaluation_episodes_per_condition": 50,
+  "before": {
+    "phase": "before",
+    "episode_count": 50,
+    "mean_return": 100.96,
+    "sd_return": 21.96375492970737,
+    "median_return": 96.0,
+    "min_return": 72.0,
+    "max_return": 152.0,
+    "survived_500_steps": 0,
+    "environment_steps": 5048
+  },
+  "after": {
+    "phase": "after",
+    "episode_count": 50,
+    "mean_return": 500.0,
+    "sd_return": 0.0,
+    "median_return": 500.0,
+    "min_return": 500.0,
+    "max_return": 500.0,
+    "survived_500_steps": 50,
+    "environment_steps": 25000
+  },
+  "learn_wall_seconds_including_curve_evaluations": 2.935189999989234,
+  "intermediate_curve_evaluation_seconds": 0.8671460429904982,
+  "policy_initial_sha256": "205f1364c3319eeba6caeb6c6e9eb512a2710d970af5c66f34b24816099d5fda",
+  "policy_final_sha256": "b9007d75b933184db4c610e4ca15409c7bce5c14c168ca48dff2fe7835d09d59",
+  "weights_changed": true,
+  "checkpoint_reload_verified": true,
+  "optimizer_epoch_updates": 250,
+  "policy_parameters": 9155,
+  "checkpoint_bytes": 140982,
+  "finished_utc": "2026-11-05T13:44:03.754198+00:00"
+}

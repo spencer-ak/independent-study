@@ -1,0 +1,27 @@
+{
+  "variant": "q4",
+  "round_index": 1,
+  "server_command": [
+    "/opt/homebrew/bin/llama-server",
+    "--model",
+    "/Users/spencer/Documents/ChatGPT/independentstudy/quantization-pilot/models/Qwen3-1.7B-Q4_K_M.gguf",
+    "--alias",
+    "Qwen/Qwen3-1.7B",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "56499",
+    "--ctx-size",
+    "8192",
+    "--parallel",
+    "1",
+    "--gpu-layers",
+    "99",
+    "--seed",
+    "1",
+    "--no-cache-prompt"
+  ],
+  "status": "complete",
+  "episodes": 5,
+  "server_exit_code": 0
+}

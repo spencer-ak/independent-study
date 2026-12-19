@@ -1,0 +1,13 @@
+condition,bits,adaptation_seed,extra_rl_steps,packed_actor_bytes,original_mean,original_survived_of_50,fresh_mean,fresh_survived_of_200,parent_probe_action_disagreements_of_1500
+post-training-32bit,32,,0,19069,500.0,50,499.75,199,0
+post-training-8bit,8,,0,6248,500.0,50,499.75,199,1
+post-training-4bit,4,,0,4007,500.0,50,499.62,199,83
+continue-32bit-seed-101,32,101,25000,19069,375.3,19,334.37,43,352
+continue-8bit-seed-101,8,101,25000,6248,482.22,42,449.565,127,351
+continue-4bit-seed-101,4,101,25000,4007,423.16,21,396.735,52,352
+continue-4bit-seed-202,4,202,25000,4007,500.0,50,500.0,200,207
+continue-8bit-seed-202,8,202,25000,6248,500.0,50,500.0,200,250
+continue-32bit-seed-202,32,202,25000,19069,234.94,8,199.37,10,352
+continue-32bit-seed-303,32,303,25000,19069,498.64,49,491.265,184,343
+continue-8bit-seed-303,8,303,25000,6248,500.0,50,500.0,200,340
+continue-4bit-seed-303,4,303,25000,4007,343.78,15,281.265,22,352

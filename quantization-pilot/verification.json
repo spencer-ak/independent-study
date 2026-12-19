@@ -1,0 +1,29 @@
+{
+  "complete_real_runs": [
+    "fp16",
+    "q4"
+  ],
+  "cases_per_variant": 20,
+  "identical_input_prompts": true,
+  "identical_input_token_counts": true,
+  "official_scorer_accounting_validated": true,
+  "server_prompt_events_per_variant_including_warmup": 21,
+  "server_benchmark_prompt_tokens_per_variant": 4828,
+  "server_prompt_tokens_match_bfcl_input_counts": true,
+  "server_truncation_events": 0,
+  "analysis_overwrite_guard_exit_code": 2,
+  "analysis_artifact_hashes_unchanged_by_guard": true,
+  "analysis_artifact_sha256_at_guard_check": {
+    "summary.json": "580aced2bcfc73e022dc2a5ce6ad9cb2d1edf38e7b7fb2ff35c1326c4dba0f1e",
+    "case-comparisons.json": "88da444d8fa839704bd0a74f0b6c66bf4bd8c59778d30d3abc2a8f4522e92f08",
+    "results.csv": "c948c2bddab98cc8e889c6cd32f89de6cebd2d8b4fe99edabeb282f5f74806f7"
+  },
+  "analysis_artifact_sha256": {
+    "summary.json": "2b224833c43f4f6bbc1274be8542c90685e55d48015c48f1df94fce5f4ecd85c",
+    "case-comparisons.json": "88da444d8fa839704bd0a74f0b6c66bf4bd8c59778d30d3abc2a8f4522e92f08",
+    "results.csv": "c948c2bddab98cc8e889c6cd32f89de6cebd2d8b4fe99edabeb282f5f74806f7"
+  },
+  "post_guard_description_change": "Clarified that training exposure is unknown; all measured results are unchanged.",
+  "owned_server_port_closed_after_run": true,
+  "irrelevance_outputs_manual_review": "All five per variant are prose/math without malformed tool-call blocks; official criterion is no decoded call."
+}

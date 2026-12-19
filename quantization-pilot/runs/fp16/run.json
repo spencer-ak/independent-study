@@ -1,0 +1,75 @@
+{
+  "variant": "fp16",
+  "server_command": [
+    "/opt/homebrew/bin/llama-server",
+    "--model",
+    "/Users/spencer/Documents/ChatGPT/independentstudy/quantization-pilot/models/Qwen3-1.7B-f16.gguf",
+    "--alias",
+    "Qwen/Qwen3-1.7B",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "1053",
+    "--ctx-size",
+    "8192",
+    "--parallel",
+    "1",
+    "--gpu-layers",
+    "99",
+    "--seed",
+    "1",
+    "--no-cache-prompt",
+    "--log-file",
+    "/Users/spencer/Documents/ChatGPT/independentstudy/quantization-pilot/runs/fp16/server.log"
+  ],
+  "status": "completed",
+  "started_utc": "2026-10-20T04:20:11Z",
+  "memory_measurement": {
+    "method": "ps RSS sampled every 0.5 seconds",
+    "scope": "server process; load, warmup, and generation",
+    "not_gpu_vram": true,
+    "samples": 213,
+    "sampling_errors": [],
+    "max_sampled_rss_bytes": 4844109824
+  },
+  "health": {
+    "status": "ok"
+  },
+  "generate": {
+    "command": [
+      "/Users/spencer/Documents/ChatGPT/independentstudy/quantization-pilot/.venv/bin/bfcl",
+      "generate",
+      "--model",
+      "Qwen/Qwen3-1.7B-FC",
+      "--run-ids",
+      "--skip-server-setup",
+      "--num-threads",
+      "1",
+      "--temperature",
+      "0",
+      "--include-input-log",
+      "--result-dir",
+      "/Users/spencer/Documents/ChatGPT/independentstudy/quantization-pilot/runs/fp16/result"
+    ],
+    "elapsed_seconds": 104.6725300840335,
+    "returncode": 0
+  },
+  "server_returncode_after_shutdown": 0,
+  "evaluate": {
+    "command": [
+      "/Users/spencer/Documents/ChatGPT/independentstudy/quantization-pilot/.venv/bin/bfcl",
+      "evaluate",
+      "--model",
+      "Qwen/Qwen3-1.7B-FC",
+      "--test-category",
+      "simple_python,parallel,irrelevance",
+      "--partial-eval",
+      "--result-dir",
+      "/Users/spencer/Documents/ChatGPT/independentstudy/quantization-pilot/runs/fp16/result",
+      "--score-dir",
+      "/Users/spencer/Documents/ChatGPT/independentstudy/quantization-pilot/runs/fp16/score"
+    ],
+    "elapsed_seconds": 3.496740249916911,
+    "returncode": 0
+  }
+}

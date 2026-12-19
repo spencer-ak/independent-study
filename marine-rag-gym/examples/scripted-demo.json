@@ -1,0 +1,105 @@
+{
+  "agent": "scripted_oracle_demonstration",
+  "model_inference": false,
+  "initial_observation": {
+    "question": "Which VHF channels are listed for the Imperia harbormaster in the supplied snapshot?",
+    "history": [],
+    "steps_remaining": 4
+  },
+  "steps": [
+    {
+      "action": {
+        "type": "search",
+        "query": "Imperia Harbormaster VHF"
+      },
+      "observation": {
+        "question": "Which VHF channels are listed for the Imperia harbormaster in the supplied snapshot?",
+        "history": [
+          {
+            "query": "Imperia Harbormaster VHF",
+            "documents": [
+              {
+                "id": "passage-b64e84acbd49",
+                "title": "MarineChat released retrieved passage",
+                "content": "LAT 0.0m Note: Predicted heights are in meters above the charted datum.Imperia—Contact Information Harbormaster VHF VHF channels 12 and 16 Telephone 39-0183-66061 Facsimile 39-0183-652-224 E-mail cpimperia@mit.gov.it Web site http://www.guardiacostiera.gov.it/imperia Berthing VHF VHF channels 12 and 16 Telephone 39-0198-50688 Facsimile 39-0198-488-075 po Santa Croce, is the SE extrem ity of a wide tract of low andWeb site http://www.angopi.eu Pilots VHF VHF channels 12 and 16 Telephone 39-0183-666-345 E-mail pilotaimperia@alice.itImperia—Contact Information"
+              },
+              {
+                "id": "passage-20487e8c86c8",
+                "title": "MarineChat released retrieved passage",
+                "content": "passage through Canale di San Pietro. Pilots for the canal areprovided by Porto di Sant Antioco. The port can be contacted on VHF channel 11 or 16. 12.47Vessels must contact the port authorities on VHF channel 16 prior to entering or leaving the port. Departing vessels have the right-of-way over vessels entering the port. There is a speed limit of 3 knots in the harbor. 308 Sector 12. Italy—Sardegna (Sardinia) Pub. 131obtained from the harbormaster. 12.49Directions.— From the NW, large vessels are advised to approach the port by passing between Isola dei Meli and Secca Martin in depths of about 30m. Smaller vessels may pass between Isola Piana and Secca Gra nde in depths of about 15m, but currents setting NNE towards Secca Grande are sometimes experienced."
+              },
+              {
+                "id": "passage-84101b1ac6da",
+                "title": "MarineChat released retrieved passage",
+                "content": "Porto d’Ischia—Contact Information Port VHF VHF channels 13 and 16 Telephone 39-081-507-2801 Facsimile 39-081-507-2850 E-mailucischia@mit.gov.it ischia@guardiacostiera.gov.it E-mail ormeggiatori@supereva.it Web site http://www.angopi.eu Port Authority Telephone 39-0585-782-501 Facsimile 39-0585-782-555 E-mail info@autoritaportualecarrara.it Pilots VHF VHF channels 12 and 16 Telephone 39-0585-633-115 Facsimile 39-0585-633-321 E-mail pilcar@tin.it"
+              }
+            ]
+          }
+        ],
+        "steps_remaining": 3
+      },
+      "reward": -0.01,
+      "terminated": false,
+      "truncated": false,
+      "info": {
+        "steps": 1,
+        "max_steps": 4,
+        "split": "smoke"
+      }
+    },
+    {
+      "action": {
+        "type": "answer",
+        "answer": "12 and 16",
+        "citations": [
+          "passage-b64e84acbd49"
+        ]
+      },
+      "observation": {
+        "question": "Which VHF channels are listed for the Imperia harbormaster in the supplied snapshot?",
+        "history": [
+          {
+            "query": "Imperia Harbormaster VHF",
+            "documents": [
+              {
+                "id": "passage-b64e84acbd49",
+                "title": "MarineChat released retrieved passage",
+                "content": "LAT 0.0m Note: Predicted heights are in meters above the charted datum.Imperia—Contact Information Harbormaster VHF VHF channels 12 and 16 Telephone 39-0183-66061 Facsimile 39-0183-652-224 E-mail cpimperia@mit.gov.it Web site http://www.guardiacostiera.gov.it/imperia Berthing VHF VHF channels 12 and 16 Telephone 39-0198-50688 Facsimile 39-0198-488-075 po Santa Croce, is the SE extrem ity of a wide tract of low andWeb site http://www.angopi.eu Pilots VHF VHF channels 12 and 16 Telephone 39-0183-666-345 E-mail pilotaimperia@alice.itImperia—Contact Information"
+              },
+              {
+                "id": "passage-20487e8c86c8",
+                "title": "MarineChat released retrieved passage",
+                "content": "passage through Canale di San Pietro. Pilots for the canal areprovided by Porto di Sant Antioco. The port can be contacted on VHF channel 11 or 16. 12.47Vessels must contact the port authorities on VHF channel 16 prior to entering or leaving the port. Departing vessels have the right-of-way over vessels entering the port. There is a speed limit of 3 knots in the harbor. 308 Sector 12. Italy—Sardegna (Sardinia) Pub. 131obtained from the harbormaster. 12.49Directions.— From the NW, large vessels are advised to approach the port by passing between Isola dei Meli and Secca Martin in depths of about 30m. Smaller vessels may pass between Isola Piana and Secca Gra nde in depths of about 15m, but currents setting NNE towards Secca Grande are sometimes experienced."
+              },
+              {
+                "id": "passage-84101b1ac6da",
+                "title": "MarineChat released retrieved passage",
+                "content": "Porto d’Ischia—Contact Information Port VHF VHF channels 13 and 16 Telephone 39-081-507-2801 Facsimile 39-081-507-2850 E-mailucischia@mit.gov.it ischia@guardiacostiera.gov.it E-mail ormeggiatori@supereva.it Web site http://www.angopi.eu Port Authority Telephone 39-0585-782-501 Facsimile 39-0585-782-555 E-mail info@autoritaportualecarrara.it Pilots VHF VHF channels 12 and 16 Telephone 39-0585-633-115 Facsimile 39-0585-633-321 E-mail pilcar@tin.it"
+              }
+            ]
+          },
+          {
+            "final_action": {
+              "type": "answer",
+              "answer": "12 and 16",
+              "citations": [
+                "passage-b64e84acbd49"
+              ]
+            }
+          }
+        ],
+        "steps_remaining": 2
+      },
+      "reward": 1.0,
+      "terminated": true,
+      "truncated": false,
+      "info": {
+        "steps": 2,
+        "max_steps": 4,
+        "split": "smoke",
+        "reason": "supported_answer"
+      }
+    }
+  ],
+  "episode_return": 0.99
+}

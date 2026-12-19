@@ -1,0 +1,37 @@
+{
+  "figures": {
+    "fig_a1_kv_heatmaps_repro": {
+      "png": "figures/fig_a1_kv_heatmaps_repro.png",
+      "pdf": "figures/fig_a1_kv_heatmaps_repro.pdf"
+    },
+    "fig_a2_all_layers_geometry": {
+      "png": "figures/fig_a2_all_layers_geometry.png",
+      "pdf": "figures/fig_a2_all_layers_geometry.pdf"
+    },
+    "fig_a3_marginal_deep_dive_l14": {
+      "png": "figures/fig_a3_marginal_deep_dive_l14.png",
+      "pdf": "figures/fig_a3_marginal_deep_dive_l14.pdf"
+    },
+    "fig_bc1_error_cascade": {
+      "png": "figures/fig_bc1_error_cascade.png",
+      "pdf": "figures/fig_bc1_error_cascade.pdf"
+    },
+    "fig_bc2_matrix_vs_attention_paradox": {
+      "png": "figures/fig_bc2_matrix_vs_attention_paradox.png",
+      "pdf": "figures/fig_bc2_matrix_vs_attention_paradox.pdf"
+    },
+    "fig_bc3_model_level_eval": {
+      "png": "figures/fig_bc3_model_level_eval.png",
+      "pdf": "figures/fig_bc3_model_level_eval.pdf"
+    },
+    "fig_e1_cross_arch_comparison": {
+      "png": "figures/fig_e1_cross_arch_comparison.png",
+      "pdf": "figures/fig_e1_cross_arch_comparison.pdf"
+    },
+    "fig_e2_tinyllama_heatmaps": {
+      "png": "figures/fig_e2_tinyllama_heatmaps.png",
+      "pdf": "figures/fig_e2_tinyllama_heatmaps.pdf"
+    }
+  },
+  "format_details": "300 DPI PNG with opaque white background + vector PDF with Type 42 embedded TrueType fonts"
+}

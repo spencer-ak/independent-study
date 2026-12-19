@@ -1,0 +1,16 @@
+{
+  "platform": "macOS",
+  "product_version": "26.5.1",
+  "build_version": "25F80",
+  "architecture": "arm64",
+  "chip": "Apple M4",
+  "physical_cpu_cores": 10,
+  "logical_cpu_cores": 10,
+  "memory_bytes": 25769803776,
+  "memory_gib": 24,
+  "measurement_commands": [
+    "sysctl hw.memsize hw.physicalcpu hw.logicalcpu machdep.cpu.brand_string",
+    "sw_vers"
+  ],
+  "initial_free_disk_approx_gib": 30
+}

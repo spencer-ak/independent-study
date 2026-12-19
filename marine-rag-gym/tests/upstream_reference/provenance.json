@@ -1,0 +1,27 @@
+{
+  "repository": "https://github.com/RAG-Gym/RAG-Gym",
+  "commit": "97ce17e498746b5d0c14a4f587e7c92753f5ecc2",
+  "purpose": "Test the adapter with the actual environment core, without loading GPU libraries. The complete upstream training stack is not installed.",
+  "files": [
+    {
+      "source": "https://raw.githubusercontent.com/RAG-Gym/RAG-Gym/97ce17e498746b5d0c14a4f587e7c92753f5ecc2/rag_gym/envs/env.py",
+      "local_file": "env.py",
+      "sha256": "f53d65a6709fdf8d46ade88585634606b4ca49aaf92814eca6176860c7141347"
+    },
+    {
+      "source": "https://raw.githubusercontent.com/RAG-Gym/RAG-Gym/97ce17e498746b5d0c14a4f587e7c92753f5ecc2/rag_gym/envs/state.py",
+      "local_file": "state.py",
+      "sha256": "571ee36a396ca59e36cd6ff7fea7b4b51486678a18d539fd74ada9aad1fbcb20"
+    },
+    {
+      "source": "https://raw.githubusercontent.com/RAG-Gym/RAG-Gym/97ce17e498746b5d0c14a4f587e7c92753f5ecc2/rag_gym/envs/action.py",
+      "local_file": "action.py",
+      "sha256": "b93d3765ce90356fa785a36cf6f3e3ff6b293164a4de125cd7c03e5426ab0d4b"
+    },
+    {
+      "source": "https://raw.githubusercontent.com/RAG-Gym/RAG-Gym/97ce17e498746b5d0c14a4f587e7c92753f5ecc2/LICENSE",
+      "local_file": "LICENSE",
+      "sha256": "7eac9e045c4514299749a5671d9a154b01d32e5a3315fe7ded6279d505981091"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "completed": true,
+  "episodes": 20,
+  "unique_cases": 5,
+  "passes_per_model": 2,
+  "request_count": 72,
+  "all_api_finish_reasons": "stop",
+  "input_hashes_match_frozen_protocol": true,
+  "model_hashes_match_prior_quantization_pilot": true,
+  "initial_prompts_identical_between_variants": true,
+  "summary_recomputed_from_raw_traces": true,
+  "all_episode_returns_recomputed": true,
+  "annotated_outputs_match_raw_traces": true,
+  "report_whitespace_word_count": 705,
+  "file_size_reduction_percent": 68.48795197419983,
+  "rl_ran": false,
+  "weights_updated": false,
+  "software_tests_passed": 15,
+  "hardware": {
+    "chip": "Apple M4",
+    "memory_bytes": 25769803776,
+    "model": "Mac16,13"
+  },
+  "timing_qualification": "Server logs show prefix reuse despite requesting cache_prompt=false. Episode timings are descriptive and not a cold-prefill benchmark.",
+  "report_sha256": "a1a25b4e12017a5f054fd9235a85b6d85dcc711f08c159e7ff792a9c8d1fb1be",
+  "local_evidence_backup": "/Users/spencer/.codex/tmp/marine-rag-gym-2026-11-04/results/baseline-2026-11-04-retry"
+}

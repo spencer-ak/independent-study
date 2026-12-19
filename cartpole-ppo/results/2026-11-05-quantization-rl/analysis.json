@@ -1,0 +1,87 @@
+{
+  "actor_size_reduction_8bit_percent": 67.23477896061671,
+  "actor_size_reduction_4bit_percent": 78.98683727515862,
+  "continuation": {
+    "32": {
+      "mean_fresh_return": 341.66833333333335,
+      "min_seed_mean": 199.37,
+      "max_seed_mean": 491.265
+    },
+    "8": {
+      "mean_fresh_return": 483.18833333333333,
+      "min_seed_mean": 449.565,
+      "max_seed_mean": 500.0
+    },
+    "4": {
+      "mean_fresh_return": 392.6666666666667,
+      "min_seed_mean": 281.265,
+      "max_seed_mean": 500.0
+    }
+  },
+  "weight_example": {
+    "layer": "first actor linear layer",
+    "row": 0,
+    "column": 0,
+    "fp32": -0.05452662706375122,
+    "row_scale": 0.05766749754548073,
+    "signed_integer_code": -1,
+    "reconstructed_4bit": -0.05766749754548073
+  },
+  "annotated_examples": [
+    {
+      "selection": "First prespecified original example seed",
+      "seed": 10000,
+      "observations": [
+        0.0016690401826053858,
+        -0.00763008464127779,
+        0.00742756761610508,
+        -0.028407864272594452
+      ],
+      "fp32_return": 500.0,
+      "four_bit_return": 500.0,
+      "annotation": "Both policies balance for the full 500-step test, even though their weight precision differs.",
+      "sources": [
+        "post-training-32bit/examples/original-50-seed-10000.json",
+        "post-training-4bit/examples/original-50-seed-10000.json"
+      ]
+    },
+    {
+      "selection": "First failing 4-bit fresh seed in ascending seed order",
+      "seed": 30062,
+      "fp32_return": 450.0,
+      "four_bit_return": 424.0,
+      "fp32_final_state": [
+        2.4008772373199463,
+        0.3196174204349518,
+        0.004537142813205719,
+        -0.08696560561656952
+      ],
+      "four_bit_final_state": [
+        2.4003775119781494,
+        0.3167969584465027,
+        0.0049227094277739525,
+        -0.02474525198340416
+      ],
+      "annotation": "Both versions fail at this start; FP32 also drifts beyond the permitted cart position. Four-bit quantization makes this particular failure occur earlier.",
+      "sources": [
+        "post-training-32bit/evaluation/fresh-200.json",
+        "post-training-4bit/evaluation/fresh-200.json"
+      ]
+    },
+    {
+      "selection": "First adaptation seed and first prespecified example start",
+      "adaptation_seed": 101,
+      "seed": 10000,
+      "four_bit_before_extra_rl": 500.0,
+      "four_bit_after_extra_rl": 500.0,
+      "fresh_mean_before_extra_rl": 499.62,
+      "fresh_mean_after_extra_rl": 396.735,
+      "annotation": "This particular start still succeeds after extra PPO, but the run's fresh-start mean falls. A successful example alone would hide the average regression. All adaptation seeds are reported in the aggregate table.",
+      "sources": [
+        "post-training-4bit/examples/original-50-seed-10000.json",
+        "continue-4bit-seed-101/examples/original-50-seed-10000.json",
+        "continue-4bit-seed-101/evaluation/fresh-200.json"
+      ]
+    }
+  ]
+}

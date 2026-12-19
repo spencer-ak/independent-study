@@ -1,0 +1,7 @@
+llama.cpp Homebrew formula: 0.6.0_1
+llama-server: /opt/homebrew/bin/llama-server
+version: 0.6.0 (build 11429, commit d81235049)
+built with AppleClang 21.0.0.21000334 for Darwin arm64
+llama-quantize: /opt/homebrew/bin/llama-quantize
+Full captured runtime output: setup-logs/runtime-version.txt
+Installation and dependency details: setup-logs/runtime-metadata.json

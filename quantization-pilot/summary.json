@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "hardware": {
+    "platform": "macOS",
+    "product_version": "26.5.1",
+    "build_version": "25F80",
+    "architecture": "arm64",
+    "chip": "Apple M4",
+    "physical_cpu_cores": 10,
+    "logical_cpu_cores": 10,
+    "memory_bytes": 25769803776,
+    "memory_gib": 24,
+    "measurement_commands": [
+      "sysctl hw.memsize hw.physicalcpu hw.logicalcpu machdep.cpu.brand_string",
+      "sw_vers"
+    ],
+    "initial_free_disk_approx_gib": 30
+  },
+  "protocol": {
+    "model": "Qwen/Qwen3-1.7B",
+    "registry": "Qwen/Qwen3-1.7B-FC",
+    "case_ids": {
+      "simple_python": [
+        "simple_python_0",
+        "simple_python_1",
+        "simple_python_2",
+        "simple_python_3",
+        "simple_python_4",
+        "simple_python_5",
+        "simple_python_6",
+        "simple_python_7",
+        "simple_python_8",
+        "simple_python_9"
+      ],
+      "parallel": [
+        "parallel_0",
+        "parallel_1",
+        "parallel_2",
+        "parallel_3",
+        "parallel_4"
+      ],
+      "irrelevance": [
+        "irrelevance_0",
+        "irrelevance_1",
+        "irrelevance_2",
+        "irrelevance_3",
+        "irrelevance_4"
+      ]
+    },
+    "benchmark_commit": "6ea57973c7a6097fd7c5915698c54c17c5b1b6c8",
+    "thinking": false,
+    "temperature": 0,
+    "context_tokens": 8192,
+    "concurrency": 1,
+    "order": [
+      "fp16",
+      "q4"
+    ],
+    "timing_repeats": 1,
+    "warmup_requests_per_variant": 1,
+    "official_checker_modified": false
+  },
+  "variants": {
+    "fp16": {
+      "model_file": "models/Qwen3-1.7B-f16.gguf",
+      "model_file_bytes": 4069679200,
+      "model_sha256": "f116fb8bb3237b7ee6acb2ea5058f4459ec6eb83f9bdbc890035935d45086a72",
+      "correct": 19,
+      "total": 20,
+      "categories": {
+        "simple_python": {
+          "accuracy": 1.0,
+          "correct_count": 10,
+          "total_count": 10
+        },
+        "parallel": {
+          "accuracy": 0.8,
+          "correct_count": 4,
+          "total_count": 5
+        },
+        "irrelevance": {
+          "accuracy": 1.0,
+          "correct_count": 5,
+          "total_count": 5
+        }
+      },
+      "median_latency_seconds": 2.3721539974212646,
+      "total_request_latency_seconds": 73.3967227935791,
+      "total_output_tokens": 1490,
+      "total_input_tokens": 4828,
+      "memory_measurement": {
+        "method": "ps RSS sampled every 0.5 seconds",
+        "scope": "server process; load, warmup, and generation",
+        "not_gpu_vram": true,
+        "samples": 213,
+        "sampling_errors": [],
+        "max_sampled_rss_bytes": 4844109824
+      },
+      "server_command": [
+        "/opt/homebrew/bin/llama-server",
+        "--model",
+        "/Users/spencer/Documents/ChatGPT/independentstudy/quantization-pilot/models/Qwen3-1.7B-f16.gguf",
+        "--alias",
+        "Qwen/Qwen3-1.7B",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "1053",
+        "--ctx-size",
+        "8192",
+        "--parallel",
+        "1",
+        "--gpu-layers",
+        "99",
+        "--seed",
+        "1",
+        "--no-cache-prompt",
+        "--log-file",
+        "/Users/spencer/Documents/ChatGPT/independentstudy/quantization-pilot/runs/fp16/server.log"
+      ],
+      "generate_elapsed_seconds": 104.6725300840335,
+      "evaluate_elapsed_seconds": 3.496740249916911
+    },
+    "q4": {
+      "model_file": "models/Qwen3-1.7B-Q4_K_M.gguf",
+      "model_file_bytes": 1282439264,
+      "model_sha256": "b3563bc6ae1933dfa82f65d16c211d759e9019ddc3f72b8c0955533b32abe4c6",
+      "correct": 18,
+      "total": 20,
+      "categories": {
+        "simple_python": {
+          "accuracy": 0.9,
+          "correct_count": 9,
+          "total_count": 10
+        },
+        "parallel": {
+          "accuracy": 0.8,
+          "correct_count": 4,
+          "total_count": 5
+        },
+        "irrelevance": {
+          "accuracy": 1.0,
+          "correct_count": 5,
+          "total_count": 5
+        }
+      },
+      "median_latency_seconds": 1.0735543966293335,
+      "total_request_latency_seconds": 34.21099901199341,
+      "total_output_tokens": 1595,
+      "total_input_tokens": 4828,
+      "memory_measurement": {
+        "method": "ps RSS sampled every 0.5 seconds",
+        "scope": "server process; load, warmup, and generation",
+        "not_gpu_vram": true,
+        "samples": 83,
+        "sampling_errors": [],
+        "max_sampled_rss_bytes": 2462285824
+      },
+      "server_command": [
+        "/opt/homebrew/bin/llama-server",
+        "--model",
+        "/Users/spencer/Documents/ChatGPT/independentstudy/quantization-pilot/models/Qwen3-1.7B-Q4_K_M.gguf",
+        "--alias",
+        "Qwen/Qwen3-1.7B",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "1053",
+        "--ctx-size",
+        "8192",
+        "--parallel",
+        "1",
+        "--gpu-layers",
+        "99",
+        "--seed",
+        "1",
+        "--no-cache-prompt",
+        "--log-file",
+        "/Users/spencer/Documents/ChatGPT/independentstudy/quantization-pilot/runs/q4/server.log"
+      ],
+      "generate_elapsed_seconds": 41.25292212492786,
+      "evaluate_elapsed_seconds": 2.9404111249605194
+    }
+  },
+  "paired_outcomes": {
+    "both_correct": 18,
+    "both_incorrect": 1,
+    "fp16_only_correct": 1,
+    "q4_only_correct": 0
+  },
+  "limitations": [
+    "Twenty public first-index cases form a nonrepresentative convenience pilot; training exposure is unknown.",
+    "Non-thinking generation uses an explicitly recorded BFCL prompt adapter; the official checker is unchanged.",
+    "One timing pass, FP16 first then Q4; request latency includes HTTP overhead and varies with output length.",
+    "Maximum sampled process RSS is not peak GPU VRAM or total machine memory.",
+    "These single-turn cases score proposed calls, not real tool execution or AI safety/scheming.",
+    "Irrelevance checker rewards absence of a decoded tool call; inspect these outputs for malformed calls."
+  ]
+}

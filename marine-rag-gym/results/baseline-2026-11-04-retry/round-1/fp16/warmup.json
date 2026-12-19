@@ -1,0 +1,34 @@
+{
+  "choices": [
+    {
+      "text": "OK. Let me know how I can",
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "length"
+    }
+  ],
+  "created": 1793854075,
+  "model": "Qwen/Qwen3-1.7B",
+  "system_fingerprint": "b11429-d81235049",
+  "object": "text_completion",
+  "usage": {
+    "completion_tokens": 8,
+    "prompt_tokens": 15,
+    "total_tokens": 23,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "id": "chatcmpl-SHp01IGmmbfTeADmSjswIxrF9MNOpWSA",
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 15,
+    "prompt_ms": 188.682,
+    "prompt_per_token_ms": 12.5788,
+    "prompt_per_second": 79.49883931694598,
+    "predicted_n": 8,
+    "predicted_ms": 253.203,
+    "predicted_per_token_ms": 36.17185714285714,
+    "predicted_per_second": 27.645801984968582
+  }
+}

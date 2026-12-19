@@ -1,0 +1,49 @@
+{
+  "unique_cases": 5,
+  "rounds": 2,
+  "rl_ran": false,
+  "variants": {
+    "fp16": {
+      "file": "Qwen3-1.7B-f16.gguf",
+      "bytes": 4069679200,
+      "sha256": "f116fb8bb3237b7ee6acb2ea5058f4459ec6eb83f9bdbc890035935d45086a72",
+      "successes_per_round": [
+        2,
+        2
+      ],
+      "episodes": 10,
+      "mean_episode_return": 0.368,
+      "median_episode_seconds": 6.799167978984769,
+      "median_request_seconds": 1.7247832084831316,
+      "searches": 32,
+      "invalid_actions": 0,
+      "completion_tokens": 594,
+      "outcomes": {
+        "supported_answer": 2,
+        "step_limit": 6,
+        "correct_abstention": 2
+      }
+    },
+    "q4": {
+      "file": "Qwen3-1.7B-Q4_K_M.gguf",
+      "bytes": 1282439264,
+      "sha256": "b3563bc6ae1933dfa82f65d16c211d759e9019ddc3f72b8c0955533b32abe4c6",
+      "successes_per_round": [
+        1,
+        1
+      ],
+      "episodes": 10,
+      "mean_episode_return": 0.07599999999999998,
+      "median_episode_seconds": 6.931236958509544,
+      "median_request_seconds": 1.504235874483129,
+      "searches": 24,
+      "invalid_actions": 10,
+      "completion_tokens": 962,
+      "outcomes": {
+        "step_limit": 4,
+        "invalid_action": 4,
+        "correct_abstention": 2
+      }
+    }
+  }
+}

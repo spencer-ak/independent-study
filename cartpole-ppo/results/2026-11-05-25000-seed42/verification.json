@@ -1,0 +1,26 @@
+{
+  "exact_training_steps": 25000,
+  "optimizer_steps_per_parameter": 2500,
+  "policy_actor_weights_changed": 4610,
+  "checkpoint_hashes_and_step_counts_verified": true,
+  "evaluation_episodes_per_condition": 50,
+  "identical_paired_initial_states": true,
+  "example_trajectories_replayed_exactly": 6,
+  "completed_training_episodes": 236,
+  "steps_in_completed_training_episodes": 24036,
+  "steps_in_unfinished_training_episodes": 964,
+  "figure_metadata": {
+    "size_pixels": [
+      1800,
+      800
+    ],
+    "mode": "RGBA",
+    "dpi": [
+      199.9996,
+      199.9996
+    ]
+  },
+  "final_checkpoint_sha256": "60f1c30836d6548e52cc921cd7cecc5ab7b1119d1b65862a51978a5faf11c081",
+  "rl_ran": true,
+  "one_training_seed": true
+}

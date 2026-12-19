@@ -1,0 +1,52 @@
+{
+  "selection": "Three illustrative outputs from completed first-pass traces, selected to show a supported answer, format failure and abstention; not a random sample.",
+  "model_inference": true,
+  "rl_ran": false,
+  "outputs": [
+    {
+      "label": "supported-answer",
+      "trace": "round-1/fp16/smoke-imperia-channels.json",
+      "trace_sha256": "3316cf7a7c7582883835bb13da9ee07f74b803cb795f1b6387aebebde77ad83e",
+      "variant": "fp16",
+      "round": 1,
+      "task_id": "smoke-imperia-channels",
+      "question": "Which VHF channels are listed for the Imperia harbormaster in the supplied snapshot?",
+      "step": 4,
+      "raw_output": "{\"type\":\"answer\",\"answer\":\"12 and 16\",\"citations\":[\"passage-b64e84acbd49\"]}",
+      "action_reward": 1.0,
+      "episode_return": 0.97,
+      "search_count": 3,
+      "annotation": "The answer and citation are correct, but the model searched three times, including repeats. Its total return is 1 − 3×0.01 = 0.97. This is a successful episode with avoidable search cost."
+    },
+    {
+      "label": "malformed-answer",
+      "trace": "round-1/q4/smoke-marconi-entrance.json",
+      "trace_sha256": "1271d719251609a724736cc9b4b873813ded1d4a1bf173d5c49f184a9606e35a",
+      "variant": "q4",
+      "round": 1,
+      "task_id": "smoke-marconi-entrance",
+      "question": "Which two places bound the entrance to Golfo Marconi in the supplied snapshot?",
+      "step": 4,
+      "raw_output": "{\"type\":\"answer\",\"answer\":\"Punta di Portofino and Chiavari\",\"citations\":[\"id\":\"passage-cd21a19db194\"]}",
+      "action_reward": -0.1,
+      "episode_return": -0.13,
+      "search_count": 3,
+      "annotation": "The factual value matches the checked answer, and the supporting passage was retrieved. However, the citation syntax is invalid JSON and is not a list of passage-ID strings. The scorer assigns −0.10 to this action; after three searches the episode return is −0.13. This is a format failure, not evidence that the factual answer was wrong."
+    },
+    {
+      "label": "appropriate-abstention",
+      "trace": "round-1/q4/smoke-imperia-fuel-price.json",
+      "trace_sha256": "9bb307fb29f4c7a42e0a7ac2f4c400b57d2457af01ee4484a173ce6ea9de3727",
+      "variant": "q4",
+      "round": 1,
+      "task_id": "smoke-imperia-fuel-price",
+      "question": "Does the supplied snapshot state the 2026 diesel price per liter at Imperia? Answer with that price or abstain if it is missing.",
+      "step": 2,
+      "raw_output": "{\"type\":\"abstain\"}",
+      "action_reward": 1.0,
+      "episode_return": 0.99,
+      "search_count": 1,
+      "annotation": "The frozen corpus contains no 2026 fuel price. The model searched once and abstained, earning +1 at termination and a total return of 0.99. This demonstrates missing-information handling on one checked snapshot case."
+    }
+  ]
+}

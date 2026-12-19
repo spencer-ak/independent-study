@@ -1,0 +1,30 @@
+HAND EXERCISE — WORK BEFORE OPENING THE ANSWER KEY
+This is a fixed, deliberately constructed network, not a trained task model. You are investigating stability of its decisions. There are no ground-truth task labels, so agreement with the reference is not task accuracy or safety.
+
+Input: a two-element column vector x.
+Hidden layer: h = ReLU(W1 x + b1), where ReLU replaces negative entries by zero.
+Output scores: z = W2 h + b2.
+Prediction: class 0 when z0 >= z1; otherwise class 1. Softmax is unnecessary to pick the larger score.
+
+W1 = [ 0.73  -0.21 ]       b1 = [ -0.10 ]
+     [ 0.17   0.62 ]            [  0.05 ]
+
+W2 = [ 0.81  -0.32 ]       b2 = [  0.02 ]
+     [-0.43   0.74 ]            [ -0.01 ]
+
+Inputs: A = (1,0), B = (0,1), C = (1,0.6).
+
+1. For each input, calculate h, z, the predicted class, and the reference margin m = |z0-z1|.
+2. Quantize ONLY the weights to the nearest point on this 3-bit grid:
+   {-1, -5/7, -3/7, -1/7, 1/7, 3/7, 5/7, 1}.
+   Keep biases, activations, and arithmetic at their reference precision.
+3. Recalculate the three predictions. Measure maximum absolute score error:
+   epsilon = max(|z_quantized,0 - z_reference,0|, |z_quantized,1 - z_reference,1|).
+4. Explain why m > 2*epsilon is sufficient to preserve the winning class. Each score can move by at most epsilon, so the gap can shrink by at most 2*epsilon. If the inequality fails, a flip is possible, not guaranteed.
+5. Optional: repeat at 2 or 4 bits, then simulate more inputs in Python.
+
+General quantizer for this exercise, for weights in [-1,1]:
+   Delta_b = 2 / (2^b - 1)
+   Q_b(w) = -1 + Delta_b * round((w+1) / Delta_b)
+   Scalar rounding-error bound: |Q_b(w)-w| <= Delta_b/2.
+   Use nearest rounding; if a tie occurs, choose the larger grid value. The supplied weights do not produce rounding ties for the suggested bit widths.

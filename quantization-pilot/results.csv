@@ -1,0 +1,3 @@
+variant,correct,total,model_file_bytes,median_latency_seconds,total_output_tokens,max_sampled_rss_bytes
+fp16,19,20,4069679200,2.3721539974212646,1490,4844109824
+q4,18,20,1282439264,1.0735543966293335,1595,2462285824

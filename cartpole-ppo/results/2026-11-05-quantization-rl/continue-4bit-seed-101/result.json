@@ -1,0 +1,52 @@
+{
+  "label": "continue-4bit-seed-101",
+  "bit_width": 4,
+  "adaptation_seed": 101,
+  "rl_ran": true,
+  "extra_training_steps": 25000,
+  "parent_training_steps": 25000,
+  "learn_seconds_including_curve_checks": 4.664221583981998,
+  "initial_policy_sha256": "b9007d75b933184db4c610e4ca15409c7bce5c14c168ca48dff2fe7835d09d59",
+  "final_policy_sha256": "c71efd28848b021799bf45cac430f0fde03a17d8a123a7bf1e68360278493ea7",
+  "checkpoint_sha256": "83fc39cc1612fef6da2aeb76d13735d54a4b8f89d3598caf44074e0cacb570f4",
+  "optimizer_steps_per_parameter": 2500,
+  "storage": {
+    "file": "/Users/spencer/Documents/ChatGPT/independentstudy/cartpole-ppo/results/2026-11-05-quantization-rl/continue-4bit-seed-101/actor-4bit.bin",
+    "file_bytes": 4007,
+    "payload_bytes": 3280,
+    "weight_bits": 4,
+    "matrix_weights": 4480,
+    "fp32_biases": 130,
+    "relative_weight_l2_error": 0.10139220670918755,
+    "zero_matrix_weights": 617
+  },
+  "export_check": {
+    "probe_count": 1500,
+    "native_reference_action_mismatches": 0,
+    "maximum_logit_error": 0.0
+  },
+  "original_50": {
+    "phase": "original-50",
+    "episode_count": 50,
+    "mean_return": 423.16,
+    "sd_return": 76.56752655303016,
+    "median_return": 423.5,
+    "min_return": 303.0,
+    "max_return": 500.0,
+    "survived_500_steps": 21,
+    "environment_steps": 21158
+  },
+  "fresh_200": {
+    "phase": "fresh-200",
+    "episode_count": 200,
+    "mean_return": 396.735,
+    "sd_return": 73.68652041898359,
+    "median_return": 384.0,
+    "min_return": 275.0,
+    "max_return": 500.0,
+    "survived_500_steps": 52,
+    "environment_steps": 79347
+  },
+  "action_disagreements_with_parent": 352,
+  "action_disagreement_fraction": 0.23466666666666666
+}
